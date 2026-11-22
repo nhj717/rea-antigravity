@@ -1,0 +1,1578 @@
+# Package `ij` — Complete Class & Method Catalog
+
+- **Source**: `/usr/share/java/ij.jar` (ImageJ 1.54g)
+- **Top-level classes**: 19 | **Inner classes**: 5 | **Total fields**: 482 | **Total methods**: 866
+
+## Class Index
+
+- `ij.CommandListener` — 0 fields, 1 methods
+- `ij.CompositeImage` — 28 fields, 43 methods
+- `ij.Executer` — 6 fields, 14 methods
+- `ij.IJ` (+1 inner) — 52 fields, 189 methods
+- `ij.IJEventListener` — 5 fields, 1 methods
+- `ij.ImageJ` (+1 inner) — 33 fields, 54 methods
+- `ij.ImageJApplet` — 0 fields, 3 methods
+- `ij.ImageListener` — 0 fields, 3 methods
+- `ij.ImagePlus` (+1 inner) — 68 fields, 242 methods
+- `ij.ImageStack` — 15 fields, 56 methods
+- `ij.LookUpTable` — 8 fields, 12 methods
+- `ij.Macro` — 3 fields, 13 methods
+- `ij.Menus` — 71 fields, 79 methods
+- `ij.OtherInstance` (+2 inner) — 5 fields, 9 methods
+- `ij.Prefs` — 144 fields, 47 methods
+- `ij.RecentOpener` — 1 fields, 2 methods
+- `ij.Undo` — 20 fields, 8 methods
+- `ij.VirtualStack` — 10 fields, 32 methods
+- `ij.WindowManager` — 9 fields, 48 methods
+
+---
+
+## `CommandListener`
+- **Declaration**: `public interface ij.CommandListener`
+- **Meta**: Java classfile v52.0 | Source: `CommandListener.java` | Fields: 0 | Methods: 1
+
+**Methods:**
+- `public abstract String commandExecuting(String)`
+
+## `CompositeImage`
+- **Declaration**: `public class ij.CompositeImage` extends `ij.ImagePlus`
+- **Meta**: Java classfile v52.0 | Source: `CompositeImage.java` | Fields: 28 | Methods: 43
+- **Key Strings**: `CompositeImage:`, `RGB stacks not supported`, `stacksize not multiple of channels`, `Info`, `CompositeProjection`, `Max`, `max`, `Min`, `min`, `Invert`
+
+**Fields:**
+- `public static final int COMPOSITE` = `1`
+- `public static final int COLOR` = `2`
+- `public static final int GRAYSCALE` = `3`
+- `public static final int TRANSPARENT` = `4`
+- `public static final int MAX_CHANNELS` = `8`
+- `public static final java.awt.Color[] colors`
+- `package int[] rgbPixels`
+- `package boolean newPixels`
+- `package java.awt.image.MemoryImageSource imageSource`
+- `package java.awt.Image awtImage`
+- `package java.awt.image.WritableRaster rgbRaster`
+- `package java.awt.image.SampleModel rgbSampleModel`
+- `package java.awt.image.BufferedImage rgbImage`
+- `package java.awt.image.ColorModel rgbCM`
+- `package ij.process.ImageProcessor[] cip`
+- `package ij.process.LUT[] lut`
+- `package int currentChannel`
+- `package int previousChannel`
+- `package int currentSlice`
+- `package int currentFrame`
+- `package boolean singleChannel`
+- `package boolean[] active`
+- `package int mode`
+- `package int bitDepth`
+- `package double[] displayRanges`
+- `package byte[][] channelLuts`
+- `package boolean customLuts`
+- `package boolean syncChannels`
+
+**Methods:**
+- `public CompositeImage(ij.ImagePlus)`
+- `public CompositeImage(ij.ImagePlus, int)`
+- `public java.awt.Image getImage()`
+- `public void updateChannelAndDraw()`
+- `public void updateAllChannelsAndDraw()`
+- `public ij.process.ImageProcessor getChannelProcessor()`
+- `package synchronized void setup(int, ij.ImageStack)`
+- `package void setupLuts(int)`
+- `public void resetDisplayRanges()`
+- `public void updateAndDraw()`
+- `public synchronized void updateImage()`
+- `private void makeInvertedComposite(boolean[])`
+- `package void createImage()`
+- `package void createBufferedImage()`
+- `package java.awt.image.SampleModel getRGBSampleModel()`
+- `package ij.ImageStack getRGBStack(ij.ImagePlus)`
+- `public ij.process.LUT createLutFromColor(java.awt.Color)`
+- `package ij.process.LUT createLutFromBytes(byte[])`
+- `public java.awt.Color getChannelColor()`
+- `public ij.process.ImageProcessor getProcessor(int)`
+- `public boolean[] getActiveChannels()`
+- `public synchronized void setMode(int)`
+- `public int getMode()`
+- `public String getModeAsString()`
+- `public ij.process.LUT getChannelLut(int)`
+- `public ij.process.LUT getChannelLut()`
+- `public ij.process.LUT[] getLuts()`
+- `public void setLuts(ij.process.LUT[])`
+- `public synchronized void copyLuts(ij.ImagePlus)`
+- `package int getChannelIndex()`
+- `public void reset()`
+- `public void completeReset()`
+- `public void setChannelLut(ij.process.LUT)`
+- `public synchronized void setChannelLut(ij.process.LUT, int)`
+- `public void setChannelColorModel(java.awt.image.IndexColorModel)`
+- `public void setDisplayRange(double, double)`
+- `public double getDisplayRangeMin()`
+- `public double getDisplayRangeMax()`
+- `public void resetDisplayRange()`
+- `public boolean hasCustomLuts()`
+- `public void close()`
+- `public synchronized void setChannelsUpdated()`
+- `package static static {}`
+
+## `Executer`
+- **Declaration**: `public class ij.Executer` implements `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `Executer.java` | Fields: 6 | Methods: 14
+- **Key Strings**: `Repeat`, `Undo`, `Close`, `Macro canceled`, `ThreadDeath`, `UnsupportedClassVersionError`, `version 49.0`, `This plugin requires Java 1.5 or later.`, `version 50.0`, `This plugin requires Java 1.6 or later.`
+
+**Fields:**
+- `private static String previousCommand`
+- `private static ij.CommandListener listener`
+- `private static java.util.Vector listeners`
+- `private String command`
+- `private Thread thread`
+- `private boolean repeatingCommand`
+
+**Methods:**
+- `public Executer(String)`
+- `public Executer(String, ij.ImagePlus)`
+- `public void run()`
+- `package void runCommand(String)`
+- `private boolean extraCommand(String)`
+- `package boolean allowedWithLockedImage(String)`
+- `public static boolean loadLut(String)`
+- `package boolean openRecent(String)`
+- `public static String getCommand()`
+- `public static void setAsRepeatCommand(String)`
+- `public static void addCommandListener(ij.CommandListener)`
+- `public static void removeCommandListener(ij.CommandListener)`
+- `public static int getListenerCount()`
+- `package static static {}`
+
+## `IJ`
+- **Declaration**: `public class ij.IJ`
+- **Meta**: Java classfile v52.0 | Source: `IJ.java` | Fields: 52 | Methods: 189 | Inner classes: 1
+- **Key Strings**: `runPlugIn:`, `ij.`, `ij.plugin.MacAdapter`, `Plugin or class not found: "`, `"\n(`, `Error may be due to custom properties at`, `Unable to load plugin (ins)`, `Unable to load plugin, possibly \nbecause it is not public.`, `runUserPlugIn:`, `, arg=`
+
+**Fields:**
+- `public static java.awt.Font font10`
+- `public static java.awt.Font font12`
+- `public static java.awt.Font font14`
+- `public static final int COMPOSITE` = `1`
+- `public static final int COLOR` = `2`
+- `public static final int GRAYSCALE` = `3`
+- `public static final String URL` = `"http://imagej.nih.gov/ij"`
+- `public static final String URL2` = `"http://imagej.net/ij"`
+- `public static final int ALL_KEYS` = `-1`
+- `public static boolean debugMode`
+- `public static boolean hideProcessStackDialog`
+- `public static final char micronSymbol` = `181`
+- `public static final char angstromSymbol` = `197`
+- `public static final char degreeSymbol` = `176`
+- `private static ij.ImageJ ij`
+- `private static java.applet.Applet applet`
+- `private static ij.gui.ProgressBar progressBar`
+- `private static ij.text.TextPanel textPanel`
+- `private static String osname`
+- `private static String osarch`
+- `private static boolean isMac`
+- `private static boolean isWin`
+- `private static boolean isLinux`
+- `private static boolean is64Bit`
+- `private static int javaVersion`
+- `private static boolean controlDown`
+- `private static boolean altDown`
+- `private static boolean spaceDown`
+- `private static boolean shiftDown`
+- `private static boolean macroRunning`
+- `private static Thread previousThread`
+- `private static ij.text.TextPanel logPanel`
+- `private static ClassLoader classLoader`
+- `private static boolean memMessageDisplayed`
+- `private static long maxMemory`
+- `private static boolean escapePressed`
+- `private static boolean redirectErrorMessages`
+- `private static boolean suppressPluginNotFoundError`
+- `private static java.util.Hashtable commandTable`
+- `private static java.util.Vector eventListeners`
+- `private static String lastErrorMessage`
+- `private static java.util.Properties properties`
+- `private static java.text.DecimalFormat[] df`
+- `private static java.text.DecimalFormat[] sf`
+- `private static java.text.DecimalFormatSymbols dfs`
+- `private static boolean trustManagerCreated`
+- `private static String smoothMacro`
+- `private static ij.macro.Interpreter macroInterpreter`
+- `private static boolean protectStatusBar`
+- `private static Thread statusBarThread`
+- `public static final int CANCELED` = `-2147483648`
+- `package static ij.IJ$ExceptionHandler exceptionHandler`
+
+**Methods:**
+- `public IJ()`
+- `package static void init(ij.ImageJ, java.applet.Applet)`
+- `package static void cleanup()`
+- `public static ij.ImageJ getInstance()`
+- `public static void setDebugMode(boolean)`
+- `public static String runMacro(String)`
+- `public static String runMacro(String, String)`
+- `public static String runMacroFile(String, String)`
+- `public static String runMacroFile(String)`
+- `public static Object runPlugIn(ij.ImagePlus, String, String)`
+- `public static Object runPlugIn(String, String)`
+- `public static Object runPlugIn(String, String, String)`
+- `package static Object runUserPlugIn(String, String, String, boolean)`
+- `private static String argument(String)`
+- `package static void wrongType(int, String)`
+- `public static void doCommand(String)`
+- `public static void doCommand(ij.ImagePlus, String)`
+- `public static void run(String)`
+- `public static void run(String, String)`
+- `public static void run(ij.macro.Interpreter, String, String)`
+- `private static String convert(String)`
+- `public static void run(ij.ImagePlus, String, String)`
+- `package static void init()`
+- `private static void testAbort()`
+- `public static boolean macroRunning()`
+- `public static boolean isMacro()`
+- `public static java.applet.Applet getApplet()`
+- `public static void showStatus(String)`
+- `public static void showStatus(String, String)`
+- `public static void write(String)`
+- `private static void showResults()`
+- `public static synchronized void log(String)`
+- `package static void handleLogCommand(String)`
+- `public static synchronized String getLog()`
+- `public static void setColumnHeadings(String)`
+- `public static boolean isResultsWindow()`
+- `public static void renameResults(String)`
+- `public static void renameResults(String, String)`
+- `public static void deleteRows(int, int)`
+- `public static double getValue(ij.ImagePlus, String)`
+- `public static ij.text.TextPanel getTextPanel()`
+- `public static void setTextPanel(ij.text.TextPanel)`
+- `public static void noImage()`
+- `public static void outOfMemory(String)`
+- `public static void showProgress(double)`
+- `public static void showProgress(int, int)`
+- `public static void showMessage(String)`
+- `public static void showMessage(String, String)`
+- `public static void error(String)`
+- `public static void error(String, String)`
+- `public static void exit()`
+- `public static String getErrorMessage()`
+- `public static boolean showMessageWithCancel(String, String)`
+- `public static double getNumber(String, double)`
+- `public static String getString(String, String)`
+- `public static void wait(int)`
+- `public static void beep()`
+- `public static String freeMemory()`
+- `public static long currentMemory()`
+- `public static long maxMemory()`
+- `public static void showTime(ij.ImagePlus, long, String)`
+- `public static void showTime(ij.ImagePlus, long, String, int)`
+- `public static String time(ij.ImagePlus, long)`
+- `public static String d2s(double)`
+- `public static String d2s(double, int)`
+- `public static String d2s(double, int, int)`
+- `public static String pad(int, int)`
+- `public static String pad(String, int)`
+- `public static void register(Class)`
+- `public static boolean spaceBarDown()`
+- `public static boolean controlKeyDown()`
+- `public static boolean altKeyDown()`
+- `public static boolean shiftKeyDown()`
+- `public static void setKeyDown(int)`
+- `public static void setKeyUp(int)`
+- `private static void updateStatus()`
+- `public static void setInputEvent(java.awt.event.InputEvent)`
+- `public static boolean isMacintosh()`
+- `public static boolean isMacOSX()`
+- `public static boolean isWindows()`
+- `public static int javaVersion()`
+- `public static boolean isJava2()`
+- `public static boolean isJava14()`
+- `public static boolean isJava15()`
+- `public static boolean isJava16()`
+- `public static boolean isJava17()`
+- `public static boolean isJava18()`
+- `public static boolean isJava19()`
+- `public static boolean isLinux()`
+- `public static boolean isVista()`
+- `public static boolean is64Bit()`
+- `public static boolean versionLessThan(String)`
+- `public static int setupDialog(ij.ImagePlus, int)`
+- `public static void makeRectangle(int, int, int, int)`
+- `public static void makeRectangle(double, double, double, double)`
+- `public static void makeOval(int, int, int, int)`
+- `public static void makeOval(double, double, double, double)`
+- `public static void makeLine(int, int, int, int)`
+- `public static void makeLine(double, double, double, double)`
+- `public static void makePoint(int, int)`
+- `public static void makePoint(double, double)`
+- `public static ij.gui.Roi Roi(double, double, double, double)`
+- `public static ij.gui.OvalRoi OvalRoi(double, double, double, double)`
+- `public static void setMinAndMax(double, double)`
+- `public static void setMinAndMax(ij.ImagePlus, double, double)`
+- `public static void setMinAndMax(double, double, int)`
+- `private static void setMinAndMax(ij.ImagePlus, double, double, int)`
+- `public static void resetMinAndMax()`
+- `public static void resetMinAndMax(ij.ImagePlus)`
+- `public static void setThreshold(double, double)`
+- `public static void setThreshold(double, double, String)`
+- `public static void setThreshold(ij.ImagePlus, double, double)`
+- `public static void setThreshold(ij.ImagePlus, double, double, String)`
+- `public static void setRawThreshold(ij.ImagePlus, double, double)`
+- `public static void setRawThreshold(ij.ImagePlus, double, double, String)`
+- `public static void setAutoThreshold(ij.ImagePlus, String)`
+- `private static void setStackThreshold(ij.ImagePlus, ij.process.ImageProcessor, String)`
+- `public static void resetThreshold()`
+- `public static void resetThreshold(ij.ImagePlus)`
+- `public static void selectWindow(int)`
+- `public static void selectWindow(String)`
+- `package static void selectWindow(java.awt.Window)`
+- `public static void setForegroundColor(int, int, int)`
+- `public static void setBackgroundColor(int, int, int)`
+- `package static void setColor(int, int, int, boolean)`
+- `public static void setTool(int)`
+- `public static boolean setTool(String)`
+- `public static String getToolName()`
+- `public static int doWand(int, int)`
+- `public static int doWand(int, int, double, String)`
+- `public static int doWand(ij.ImagePlus, int, int, double, String)`
+- `public static void setPasteMode(String)`
+- `public static int stringToPasteMode(String)`
+- `public static ij.ImagePlus getImage()`
+- `public static ij.ImagePlus getImage(ij.macro.Interpreter)`
+- `public static ij.process.ImageProcessor getProcessor()`
+- `public static void setSlice(int)`
+- `public static String getVersion()`
+- `public static String getFullVersion()`
+- `public static String getDirectory(String)`
+- `public static String addSeparator(String)`
+- `public static String getDir(String)`
+- `public static String getFilePath(String)`
+- `public static void open()`
+- `public static void open(String)`
+- `public static void open(String, int)`
+- `public static ij.ImagePlus openImage(String)`
+- `public static ij.ImagePlus openImage(String, int)`
+- `public static ij.ImagePlus openVirtual(String)`
+- `public static ij.ImagePlus openImage()`
+- `public static String openUrlAsString(String)`
+- `public static void save(String)`
+- `public static void save(ij.ImagePlus, String)`
+- `public static void saveAs(String, String)`
+- `public static void saveAs(ij.ImagePlus, String, String)`
+- `public static boolean saveAsTiff(ij.ImagePlus, String)`
+- `package static String updateExtension(String, String)`
+- `public static String saveString(String, String)`
+- `public static String append(String, String)`
+- `private static String write(String, String, boolean)`
+- `public static String openAsString(String)`
+- `public static java.nio.ByteBuffer openAsByteBuffer(String)`
+- `public static ij.ImagePlus createImage(String, int, int, int, int)`
+- `public static ij.ImagePlus createImage(String, String, int, int, int)`
+- `public static ij.ImagePlus createImage(String, String, int, int, int, int, int)`
+- `public static ij.ImagePlus createHyperStack(String, int, int, int, int, int, int)`
+- `public static void newImage(String, String, int, int, int)`
+- `public static boolean escapePressed()`
+- `public static void resetEscape()`
+- `public static void redirectErrorMessages()`
+- `public static void redirectErrorMessages(boolean)`
+- `public static boolean redirectingErrorMessages()`
+- `public static void suppressPluginNotFoundError()`
+- `public static ClassLoader getClassLoader()`
+- `public static java.awt.Dimension getScreenSize()`
+- `public static String[] getLuts()`
+- `package static void abort()`
+- `package static void setClassLoader(ClassLoader)`
+- `public static void resetClassLoader()`
+- `public static void handleException(Throwable)`
+- `public static void setExceptionHandler(ij.IJ$ExceptionHandler)`
+- `public static void addEventListener(ij.IJEventListener)`
+- `public static void removeEventListener(ij.IJEventListener)`
+- `public static void notifyEventListeners(int)`
+- `public static void setProperty(String, Object)`
+- `public static Object getProperty(String)`
+- `public static boolean statusBarProtected()`
+- `public static void protectStatusBar(boolean)`
+- `package static static {}`
+
+### `IJ$ExceptionHandler`
+- **Declaration**: `public interface ij.IJ$ExceptionHandler`
+- **Meta**: Java classfile v52.0 | Source: `IJ.java` | Fields: 0 | Methods: 1
+
+**Methods:**
+- `public abstract void handle(Throwable)`
+
+
+## `IJEventListener`
+- **Declaration**: `public interface ij.IJEventListener`
+- **Meta**: Java classfile v52.0 | Source: `IJEventListener.java` | Fields: 5 | Methods: 1
+
+**Fields:**
+- `public static final int FOREGROUND_COLOR_CHANGED` = `0`
+- `public static final int BACKGROUND_COLOR_CHANGED` = `1`
+- `public static final int COLOR_PICKER_CLOSED` = `2`
+- `public static final int LOG_WINDOW_CLOSED` = `3`
+- `public static final int TOOL_CHANGED` = `4`
+
+**Methods:**
+- `public abstract void eventOccurred(int)`
+
+## `ImageJ`
+- **Declaration**: `public class ij.ImageJ` extends `java.awt.Frame` implements `java.awt.event.ActionListener`, `java.awt.event.MouseListener`, `java.awt.event.KeyListener`, `java.awt.event.WindowListener`, `java.awt.event.ItemListener`, `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `ImageJ.java` | Fields: 33 | Methods: 54 | Inner classes: 1
+- **Key Strings**: `ImageJ`, `ImageJ starting in debug mode:`, `Center`, `SansSerif`, `East`, `South`, `size:`, `pack()`, `ij.plugin.MacAdapter9`, `ij.plugin.MacAdapter`
+
+**Fields:**
+- `public static final String VERSION` = `"1.54g"`
+- `public static final String BUILD` = `""`
+- `public static java.awt.Color backgroundColor`
+- `public static final java.awt.Font SansSerif12`
+- `public static final java.awt.Font SansSerif14`
+- `public static final int DEFAULT_PORT` = `57294`
+- `public static final int STANDALONE` = `0`
+- `public static final int EMBEDDED` = `1`
+- `public static final int NO_SHOW` = `2`
+- `public static final int IMAGEJ_APP` = `3`
+- `public static final int DEBUG` = `256`
+- `private static final String IJ_X` = `"ij.x"`
+- `private static final String IJ_Y` = `"ij.y"`
+- `private static int port`
+- `private static String[] arguments`
+- `private ij.gui.Toolbar toolbar`
+- `private java.awt.Panel statusBar`
+- `private ij.gui.ProgressBar progressBar`
+- `private javax.swing.JLabel statusLine`
+- `private boolean firstTime`
+- `private java.applet.Applet applet`
+- `private java.util.Vector classes`
+- `private boolean exitWhenQuitting`
+- `private boolean quitting`
+- `private boolean quitMacro`
+- `private long keyPressedTime`
+- `private long actionPerformedTime`
+- `private String lastKeyCommand`
+- `private boolean embedded`
+- `private boolean windowClosed`
+- `private static String commandName`
+- `private static boolean batchMode`
+- `package boolean hotkey`
+
+**Methods:**
+- `public ImageJ()`
+- `public ImageJ(int)`
+- `public ImageJ(java.applet.Applet)`
+- `public ImageJ(java.applet.Applet, int)`
+- `private void loadCursors()`
+- `package void configureProxy()`
+- `package void setIcon() throws Exception`
+- `public java.awt.Point getPreferredLocation()`
+- `package void showStatus(String)`
+- `public ij.gui.ProgressBar getProgressBar()`
+- `public java.awt.Panel getStatusBar()`
+- `public static String getStatusBarText()`
+- `package void doCommand(String)`
+- `public void runFilterPlugIn(Object, String, String)`
+- `public Object runUserPlugIn(String, String, String, boolean)`
+- `public static String modifiers(int)`
+- `public void actionPerformed(java.awt.event.ActionEvent)`
+- `public void itemStateChanged(java.awt.event.ItemEvent)`
+- `public void mousePressed(java.awt.event.MouseEvent)`
+- `public String getInfo()`
+- `private String version()`
+- `public void mouseReleased(java.awt.event.MouseEvent)`
+- `public void mouseExited(java.awt.event.MouseEvent)`
+- `public void mouseClicked(java.awt.event.MouseEvent)`
+- `public void mouseEntered(java.awt.event.MouseEvent)`
+- `public void keyPressed(java.awt.event.KeyEvent)`
+- `private boolean deleteOverlayRoi(ij.ImagePlus)`
+- `private boolean ignoreArrowKeys(ij.ImagePlus)`
+- `public void keyTyped(java.awt.event.KeyEvent)`
+- `public void keyReleased(java.awt.event.KeyEvent)`
+- `package void abortPluginOrMacro(ij.ImagePlus)`
+- `public void windowClosing(java.awt.event.WindowEvent)`
+- `public void windowActivated(java.awt.event.WindowEvent)`
+- `public void windowClosed(java.awt.event.WindowEvent)`
+- `public void windowDeactivated(java.awt.event.WindowEvent)`
+- `public void windowDeiconified(java.awt.event.WindowEvent)`
+- `public void windowIconified(java.awt.event.WindowEvent)`
+- `public void windowOpened(java.awt.event.WindowEvent)`
+- `public void register(Class)`
+- `public void quit()`
+- `public boolean quitting()`
+- `public boolean quittingViaMacro()`
+- `public void savePreferences(java.util.Properties)`
+- `public static void main(String[])`
+- `package static boolean isRunning(String[])`
+- `public static int getPort()`
+- `public static String[] getArgs()`
+- `public void exitWhenQuitting(boolean)`
+- `public void run()`
+- `package void saveWindowLocations()`
+- `public static String getCommandName()`
+- `public static void setCommandName(String)`
+- `public void resize()`
+- `package static static {}`
+
+### `ImageJ$ExceptionHandler`
+- **Declaration**: `public class ij.ImageJ$ExceptionHandler` implements `Thread$UncaughtExceptionHandler`
+- **Meta**: Java classfile v52.0 | Source: `ImageJ.java` | Fields: 0 | Methods: 4
+- **Key Strings**: `Macro canceled`, `ij.`
+
+**Methods:**
+- `public ImageJ$ExceptionHandler()`
+- `public void handle(Throwable)`
+- `public void uncaughtException(Thread, Throwable)`
+- `protected void handleException(String, Throwable)`
+
+
+## `ImageJApplet`
+- **Declaration**: `public class ij.ImageJApplet` extends `java.applet.Applet`
+- **Meta**: Java classfile v52.0 | Source: `ImageJApplet.java` | Fields: 0 | Methods: 3
+- **Key Strings**: `url`
+
+**Methods:**
+- `public ImageJApplet()`
+- `public void init()`
+- `public void destroy()`
+
+## `ImageListener`
+- **Declaration**: `public interface ij.ImageListener`
+- **Meta**: Java classfile v52.0 | Source: `ImageListener.java` | Fields: 0 | Methods: 3
+
+**Methods:**
+- `public abstract void imageOpened(ij.ImagePlus)`
+- `public abstract void imageClosed(ij.ImagePlus)`
+- `public abstract void imageUpdated(ij.ImagePlus)`
+
+## `ImagePlus`
+- **Declaration**: `public class ij.ImagePlus` implements `java.awt.image.ImageObserver`, `ij.measure.Measurements`, `Cloneable`
+- **Meta**: Java classfile v52.0 | Source: `ImagePlus.java` | Fields: 68 | Methods: 242 | Inner classes: 1
+- **Key Strings**: `composite`, `null`, `://`, `" is locked`, `is locked by`, `; refused locking by`, `: locked`, `silently`, `by`, `: unlocked`
+
+**Fields:**
+- `public static final int GRAY8` = `0`
+- `public static final int GRAY16` = `1`
+- `public static final int GRAY32` = `2`
+- `public static final int COLOR_256` = `3`
+- `public static final int COLOR_RGB` = `4`
+- `public static final String flattenTitle` = `"flatten~canvas"`
+- `public boolean changes`
+- `protected java.awt.Image img`
+- `protected ij.process.ImageProcessor ip`
+- `protected ij.gui.ImageWindow win`
+- `protected ij.gui.Roi roi`
+- `protected int currentSlice`
+- `protected static final int OPENED` = `0`
+- `protected static final int CLOSED` = `1`
+- `protected static final int UPDATED` = `2`
+- `protected static final int SAVED` = `3`
+- `protected boolean compositeImage`
+- `protected int width`
+- `protected int height`
+- `protected boolean locked`
+- `private int lockedCount`
+- `private Thread lockingThread`
+- `protected int nChannels`
+- `protected int nSlices`
+- `protected int nFrames`
+- `protected boolean dimensionsSet`
+- `private ij.ImageJ ij`
+- `private String title`
+- `private String url`
+- `private ij.io.FileInfo fileInfo`
+- `private int imageType`
+- `private boolean typeSet`
+- `private ij.ImageStack stack`
+- `private static int currentID`
+- `private int ID`
+- `private static java.awt.Component comp`
+- `private boolean imageLoaded`
+- `private int imageUpdateY`
+- `private int imageUpdateW`
+- `private java.util.Properties properties`
+- `private long startTime`
+- `private ij.measure.Calibration calibration`
+- `private static ij.measure.Calibration globalCalibration`
+- `private boolean activated`
+- `private boolean ignoreFlush`
+- `private boolean errorLoadingImage`
+- `private static ij.ImagePlus clipboard`
+- `private static java.util.Vector listeners`
+- `private boolean openAsHyperStack`
+- `private int[] position`
+- `private boolean noUpdateMode`
+- `private ij.gui.ImageCanvas flatteningCanvas`
+- `private ij.gui.Overlay overlay`
+- `private boolean compositeChanges`
+- `private boolean hideOverlay`
+- `private static int default16bitDisplayRange`
+- `private boolean antialiasRendering`
+- `private boolean ignoreGlobalCalibration`
+- `private boolean oneSliceStack`
+- `public boolean setIJMenuBar`
+- `private ij.gui.Plot plot`
+- `private java.util.Properties imageProperties`
+- `private java.awt.Color borderColor`
+- `private boolean temporary`
+- `private double defaultMin`
+- `private double defaultMax`
+- `package long waitStart`
+- `private int[] pvalue`
+
+**Methods:**
+- `public ImagePlus()`
+- `public ImagePlus(String, java.awt.Image)`
+- `public ImagePlus(String, ij.process.ImageProcessor)`
+- `public ImagePlus(String)`
+- `public ImagePlus(String, ij.ImageStack)`
+- `private void setID()`
+- `public void setTemporary()`
+- `public synchronized boolean lock()`
+- `public synchronized boolean lockSilently()`
+- `private synchronized boolean lock(boolean)`
+- `public synchronized void unlock()`
+- `public boolean isLocked()`
+- `public boolean isLockedByAnotherThread()`
+- `private void waitForImage(java.awt.Image)`
+- `private void showProgress(double)`
+- `public void draw()`
+- `public void draw(int, int, int, int)`
+- `public synchronized void updateAndDraw()`
+- `public void updateVirtualSlice()`
+- `public void setDisplayMode(int)`
+- `public int getDisplayMode()`
+- `public void setActiveChannels(String)`
+- `public void updateChannelAndDraw()`
+- `public ij.process.ImageProcessor getChannelProcessor()`
+- `public ij.process.LUT[] getLuts()`
+- `public void repaintWindow()`
+- `public void updateAndRepaintWindow()`
+- `public void updateImage()`
+- `public void hide()`
+- `public void close()`
+- `public void show()`
+- `public void show(String)`
+- `package void invertLookupTable()`
+- `public void waitTillActivated()`
+- `public void setActivated()`
+- `public void setDeactivated()`
+- `public java.awt.Image getImage()`
+- `public java.awt.image.BufferedImage getBufferedImage()`
+- `public int getID()`
+- `public void setImage(java.awt.Image)`
+- `public static ij.process.ImageProcessor convertToImageProcessor(java.awt.image.BufferedImage, int)`
+- `public void setImage(ij.ImagePlus)`
+- `public void setProcessor(ij.process.ImageProcessor)`
+- `public void setProcessor(String, ij.process.ImageProcessor)`
+- `package void setProcessor2(String, ij.process.ImageProcessor, ij.ImageStack)`
+- `public void setStack(ij.ImageStack)`
+- `public void setStack(String, ij.ImageStack)`
+- `public void setStack(ij.ImageStack, int, int, int)`
+- `private synchronized void setStackNull()`
+- `public void setFileInfo(ij.io.FileInfo)`
+- `public ij.gui.ImageWindow getWindow()`
+- `public boolean isVisible()`
+- `public void setWindow(ij.gui.ImageWindow)`
+- `public ij.gui.ImageCanvas getCanvas()`
+- `public void setColor(java.awt.Color)`
+- `package void setupProcessor()`
+- `public boolean isProcessor()`
+- `public ij.process.ImageProcessor getProcessor()`
+- `public void trimProcessor()`
+- `public ij.process.ImageProcessor getMask()`
+- `public ij.process.ByteProcessor createRoiMask()`
+- `public ij.process.ByteProcessor createThresholdMask()`
+- `public ij.process.ImageStatistics getStatistics()`
+- `public ij.process.ImageStatistics getAllStatistics()`
+- `public ij.process.ImageStatistics getRawStatistics()`
+- `public ij.process.ImageStatistics getStatistics(int)`
+- `public ij.process.ImageStatistics getStatistics(int, int)`
+- `public ij.process.ImageStatistics getStatistics(int, int, double, double)`
+- `public String getTitle()`
+- `public String getShortTitle()`
+- `public void setTitle(String)`
+- `public int getWidth()`
+- `public int getHeight()`
+- `public double getSizeInBytes()`
+- `public int getStackSize()`
+- `public int getImageStackSize()`
+- `public void setDimensions(int, int, int)`
+- `public boolean isHyperStack()`
+- `public int getNDimensions()`
+- `public boolean isDisplayedHyperStack()`
+- `public int getNChannels()`
+- `public int getNSlices()`
+- `public int getNFrames()`
+- `public int[] getDimensions()`
+- `public int[] getDimensions(boolean)`
+- `package void verifyDimensions()`
+- `public int getType()`
+- `public int getBitDepth()`
+- `public int getBytesPerPixel()`
+- `protected void setType(int)`
+- `public void setTypeToColor256()`
+- `public String getStringProperty(String)`
+- `private boolean isDicomTag(String)`
+- `public double getNumericProperty(String)`
+- `private String getStringProperty(String, String)`
+- `private int findKey(String, String)`
+- `public void setProp(String, String)`
+- `public void setProp(String, double)`
+- `public String getProp(String)`
+- `public double getNumericProp(String)`
+- `public String[] getPropertiesAsArray()`
+- `public String getPropsInfo()`
+- `public void setProperties(String[])`
+- `public String getInfoProperty()`
+- `public Object getProperty(String)`
+- `public void setProperty(String, Object)`
+- `public java.util.Properties getProperties()`
+- `public ij.LookUpTable createLut()`
+- `public boolean isInvertedLut()`
+- `public int[] getPixel(int, int)`
+- `public ij.ImageStack createEmptyStack()`
+- `public ij.ImageStack getStack()`
+- `public ij.ImageStack getImageStack()`
+- `public int getCurrentSlice()`
+- `package final void setCurrentSlice(int)`
+- `public int getChannel()`
+- `public int getSlice()`
+- `public int getFrame()`
+- `public void killStack()`
+- `public void setPosition(int, int, int)`
+- `public void setPositionWithoutUpdate(int, int, int)`
+- `public void setC(int)`
+- `public void setZ(int)`
+- `public void setT(int)`
+- `public int getC()`
+- `public int getZ()`
+- `public int getT()`
+- `public int getStackIndex(int, int, int)`
+- `public void resetStack()`
+- `public void setPosition(int)`
+- `public int[] convertIndexToPosition(int)`
+- `public synchronized void setSlice(int)`
+- `public void setSliceWithoutUpdate(int)`
+- `public ij.gui.Roi getRoi()`
+- `public void setRoi(ij.gui.Roi)`
+- `public void setRoi(ij.gui.Roi, boolean)`
+- `public void setRoi(int, int, int, int)`
+- `public void setRoi(java.awt.Rectangle)`
+- `public void createNewRoi(int, int)`
+- `public void deleteRoi()`
+- `public void removeScale()`
+- `public boolean okToDeleteRoi()`
+- `public void killRoi()`
+- `public void resetRoi()`
+- `public void saveRoi()`
+- `public void restoreRoi()`
+- `package boolean isSmaller(ij.gui.Roi)`
+- `public void revert()`
+- `package void revertStack(ij.io.FileInfo)`
+- `public ij.io.FileInfo getFileInfo()`
+- `private void addLut(ij.LookUpTable, ij.io.FileInfo)`
+- `public ij.io.FileInfo getOriginalFileInfo()`
+- `public boolean imageUpdate(java.awt.Image, int, int, int, int, int)`
+- `public synchronized void flush()`
+- `public void setIgnoreFlush(boolean)`
+- `public ij.ImagePlus duplicate()`
+- `public ij.ImagePlus resize(int, int, String)`
+- `public ij.ImagePlus resize(int, int, int, String)`
+- `public ij.ImagePlus crop()`
+- `public ij.ImagePlus crop(String)`
+- `public ij.ImagePlus[] crop(ij.gui.Roi[], String)`
+- `public ij.ImagePlus[] crop(ij.gui.Roi[])`
+- `public void cropAndSave(ij.gui.Roi[], String, String)`
+- `public ij.ImagePlus createImagePlus()`
+- `public ij.ImagePlus createHyperStack(String, int, int, int, int)`
+- `public void copyScale(ij.ImagePlus)`
+- `public void copyAttributes(ij.ImagePlus)`
+- `public void startTiming()`
+- `public long getStartTime()`
+- `public ij.measure.Calibration getCalibration()`
+- `public void setCalibration(ij.measure.Calibration)`
+- `public void setGlobalCalibration(ij.measure.Calibration)`
+- `public ij.measure.Calibration getGlobalCalibration()`
+- `public static ij.measure.Calibration getStaticGlobalCalibration()`
+- `public ij.measure.Calibration getLocalCalibration()`
+- `public void setIgnoreGlobalCalibration(boolean)`
+- `public void mouseMoved(int, int)`
+- `public void updateStatusbarValue()`
+- `package String getFFTLocation(int, int, ij.measure.Calibration)`
+- `public String getLocationAsString(int, int)`
+- `private String d2s(double)`
+- `private String getValueAsString(int, int)`
+- `public void cut()`
+- `public void copy()`
+- `public void copy(boolean)`
+- `public void paste()`
+- `public void paste(int, int)`
+- `public void paste(int, int, String)`
+- `public static ij.ImagePlus getClipboard()`
+- `public static void resetClipboard()`
+- `public void copyToSystem()`
+- `protected void notifyListeners(int)`
+- `public static void addImageListener(ij.ImageListener)`
+- `public static void removeImageListener(ij.ImageListener)`
+- `public static java.util.Vector getListeners()`
+- `public static void logImageListeners()`
+- `public void setOpenAsHyperStack(boolean)`
+- `public boolean getOpenAsHyperStack()`
+- `public boolean isComposite()`
+- `public int getCompositeMode()`
+- `public void setDisplayRange(double, double)`
+- `public double getDisplayRangeMin()`
+- `public double getDisplayRangeMax()`
+- `public void setDisplayRange(double, double, int)`
+- `public void resetDisplayRange()`
+- `public void setDefaultDisplayRange(double, double)`
+- `public void setAutoThreshold(String)`
+- `public boolean isThreshold()`
+- `public static void setDefault16bitRange(int)`
+- `public static int getDefault16bitRange()`
+- `public void updatePosition(int, int, int)`
+- `public ij.ImagePlus flatten()`
+- `public void flattenStack()`
+- `private void flattenImage(ij.ImageStack, int, ij.gui.Overlay, boolean)`
+- `private void flattenImage(ij.ImageStack, int, ij.gui.Overlay, boolean, int, int)`
+- `public boolean tempOverlay()`
+- `private void setPointScale(ij.gui.Roi, ij.gui.Overlay)`
+- `public void setLut(ij.process.LUT)`
+- `public void setOverlay(ij.gui.Overlay)`
+- `public void setOverlay(java.awt.Shape, java.awt.Color, java.awt.BasicStroke)`
+- `public void setOverlay(ij.gui.Roi, java.awt.Color, int, java.awt.Color)`
+- `public ij.gui.Overlay getOverlay()`
+- `public void setHideOverlay(boolean)`
+- `public boolean getHideOverlay()`
+- `public boolean toggleOverlay()`
+- `public void setAntialiasRendering(boolean)`
+- `public synchronized Object clone()`
+- `public ij.gui.PlotWindow plotHistogram()`
+- `public ij.gui.PlotWindow plotHistogram(int)`
+- `public String toString()`
+- `public void setIJMenuBar(boolean)`
+- `public boolean setIJMenuBar()`
+- `public boolean hasImageStack()`
+- `public boolean isStack()`
+- `public void setPlot(ij.gui.Plot)`
+- `public ij.gui.Plot getPlot()`
+- `public java.util.Properties getImageProperties()`
+- `public boolean isRGB()`
+- `public void setBorderColor(java.awt.Color)`
+- `public boolean windowActivated()`
+- `package static synthetic java.util.Vector access$000()`
+- `package static static {}`
+
+### `ImagePlus$1`
+- **Declaration**: `class ij.ImagePlus$1` implements `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `ImagePlus.java` | Fields: 3 | Methods: 2
+
+**Fields:**
+- `package final synthetic int val$id`
+- `package final synthetic ij.ImagePlus val$imp`
+- `package final synthetic ij.ImagePlus this$0`
+
+**Methods:**
+- `package ImagePlus$1(ij.ImagePlus, int, ij.ImagePlus)`
+- `public void run()`
+
+
+## `ImageStack`
+- **Declaration**: `public class ij.ImageStack`
+- **Meta**: Java classfile v52.0 | Source: `ImageStack.java` | Fields: 15 | Methods: 56
+- **Key Strings**: `'pixels' is null!`, `'pixels' is not an array`, `Stack argument out of range:`, `Pixel array is null`, `Unknown stack type`, `Wrong dimensions for this stack`, `Red`, `Hue`, `L*`, `(V)`
+
+**Fields:**
+- `package static final int INITIAL_SIZE` = `25`
+- `package static final String outOfRange` = `"Stack argument out of range: "`
+- `private int bitDepth`
+- `private int nSlices`
+- `private Object[] stack`
+- `private String[] label`
+- `private int width`
+- `private int height`
+- `private java.awt.Rectangle roi`
+- `private java.awt.image.ColorModel cm`
+- `private double min`
+- `private double max`
+- `protected float[] cTable`
+- `private int viewers`
+- `private boolean signedInt`
+
+**Methods:**
+- `public ImageStack()`
+- `public ImageStack(int, int)`
+- `public ImageStack(int, int, int)`
+- `public ImageStack(int, int, java.awt.image.ColorModel)`
+- `public void addSlice(String, Object)`
+- `private void setBitDepth(Object)`
+- `public void addUnsignedShortSlice(String, Object)`
+- `public void addSlice(ij.process.ImageProcessor)`
+- `public void addSlice(String, ij.process.ImageProcessor)`
+- `private void init(int, int)`
+- `private ij.process.ImageProcessor convertType(ij.process.ImageProcessor)`
+- `public void addSlice(String, ij.process.ImageProcessor, int)`
+- `public void deleteSlice(int)`
+- `public void deleteLastSlice()`
+- `public int getWidth()`
+- `public int getHeight()`
+- `public void setRoi(java.awt.Rectangle)`
+- `public java.awt.Rectangle getRoi()`
+- `public void update(ij.process.ImageProcessor)`
+- `public Object getPixels(int)`
+- `public void setPixels(Object, int)`
+- `public Object[] getImageArray()`
+- `public int size()`
+- `public int getSize()`
+- `public String[] getSliceLabels()`
+- `public String getSliceLabel(int)`
+- `public String getShortSliceLabel(int)`
+- `public String getShortSliceLabel(int, int)`
+- `public void setSliceLabel(String, int)`
+- `public ij.process.ImageProcessor getProcessor(int)`
+- `public void setProcessor(ij.process.ImageProcessor, int)`
+- `public void setColorModel(java.awt.image.ColorModel)`
+- `public java.awt.image.ColorModel getColorModel()`
+- `public boolean isRGB()`
+- `public boolean isHSB()`
+- `public boolean isHSB32()`
+- `public boolean isLab()`
+- `public boolean isVirtual()`
+- `public void trim()`
+- `public String toString()`
+- `public final double getVoxel(int, int, int)`
+- `public final void setVoxel(int, int, int, double)`
+- `public float[] getVoxels(int, int, int, int, int, int, float[])`
+- `public float[] getVoxels(int, int, int, int, int, int, float[], int)`
+- `public void setVoxels(int, int, int, int, int, int, float[])`
+- `public void setVoxels(int, int, int, int, int, int, float[], int)`
+- `public void drawSphere(double, int, int, int)`
+- `public int getBitDepth()`
+- `public void setBitDepth(int)`
+- `public static ij.ImageStack create(int, int, int, int)`
+- `public static ij.ImageStack create(ij.ImagePlus[])`
+- `public ij.ImageStack duplicate()`
+- `public ij.ImageStack crop(int, int, int, int, int, int)`
+- `public ij.ImageStack convertToFloat()`
+- `package int viewers(int)`
+- `public void setOptions(String)`
+
+## `LookUpTable`
+- **Declaration**: `public class ij.LookUpTable`
+- **Meta**: Java classfile v52.0 | Source: `LookUpTable.java` | Fields: 8 | Methods: 12
+
+**Fields:**
+- `private int width`
+- `private int height`
+- `private byte[] pixels`
+- `private int mapSize`
+- `private java.awt.image.ColorModel cm`
+- `private byte[] rLUT`
+- `private byte[] gLUT`
+- `private byte[] bLUT`
+
+**Methods:**
+- `public LookUpTable(java.awt.Image)`
+- `public LookUpTable(java.awt.image.ColorModel)`
+- `package void getColors(java.awt.image.ColorModel)`
+- `public int getMapSize()`
+- `public byte[] getReds()`
+- `public byte[] getGreens()`
+- `public byte[] getBlues()`
+- `public java.awt.image.ColorModel getColorModel()`
+- `public boolean isGrayscale()`
+- `public void drawColorBar(java.awt.Graphics, int, int, int, int)`
+- `public void drawUnscaledColorBar(ij.process.ImageProcessor, int, int, int, int)`
+- `public static java.awt.image.ColorModel createGrayscaleColorModel(boolean)`
+
+## `Macro`
+- **Declaration**: `public class ij.Macro`
+- **Meta**: Java classfile v52.0 | Source: `Macro.java` | Fields: 3 | Methods: 13
+- **Key Strings**: `Macro$`, `Macro canceled`, `Run$_`, `RMI TCP`, `Need a non-null thread instance`
+
+**Fields:**
+- `public static final String MACRO_CANCELED` = `"Macro canceled"`
+- `private static java.util.Hashtable table`
+- `package static boolean abort`
+
+**Methods:**
+- `public Macro()`
+- `public static boolean open(String)`
+- `public static boolean saveAs(String)`
+- `public static String getName(String)`
+- `public static String getDir(String)`
+- `public static void abort()`
+- `public static String getOptions()`
+- `public static void setOptions(String)`
+- `public static void setOptions(Thread, String)`
+- `public static String getValue(String, String, String)`
+- `public static String trimKey(String)`
+- `public static String eval(String)`
+- `package static static {}`
+
+## `Menus`
+- **Declaration**: `public class ij.Menus`
+- **Meta**: Java classfile v52.0 | Source: `Menus.java` | Fields: 71 | Methods: 79
+- **Key Strings**: `menu.size`, `File`, `File>New`, `Open...`, `ij.plugin.Commands("open")`, `Open Next`, `ij.plugin.NextImageOpener`, `File>Open Samples`, `Cache Sample Images`, `ij.plugin.URLOpener("cache")`
+
+**Fields:**
+- `public static final char PLUGINS_MENU` = `112`
+- `public static final char IMPORT_MENU` = `105`
+- `public static final char SAVE_AS_MENU` = `115`
+- `public static final char SHORTCUTS_MENU` = `104`
+- `public static final char ABOUT_MENU` = `97`
+- `public static final char FILTERS_MENU` = `102`
+- `public static final char TOOLS_MENU` = `116`
+- `public static final char UTILITIES_MENU` = `117`
+- `public static final int WINDOW_MENU_ITEMS` = `6`
+- `public static final int NORMAL_RETURN` = `0`
+- `public static final int COMMAND_IN_USE` = `-1`
+- `public static final int INVALID_SHORTCUT` = `-2`
+- `public static final int SHORTCUT_IN_USE` = `-3`
+- `public static final int NOT_INSTALLED` = `-4`
+- `public static final int COMMAND_NOT_FOUND` = `-5`
+- `public static final int MAX_OPEN_RECENT_ITEMS` = `15`
+- `private static ij.Menus instance`
+- `private static java.awt.MenuBar mbar`
+- `private static java.awt.CheckboxMenuItem gray8Item`
+- `private static java.awt.CheckboxMenuItem gray16Item`
+- `private static java.awt.CheckboxMenuItem gray32Item`
+- `private static java.awt.CheckboxMenuItem color256Item`
+- `private static java.awt.CheckboxMenuItem colorRGBItem`
+- `private static java.awt.CheckboxMenuItem RGBStackItem`
+- `private static java.awt.CheckboxMenuItem HSBStackItem`
+- `private static java.awt.CheckboxMenuItem LabStackItem`
+- `private static java.awt.CheckboxMenuItem HSB32Item`
+- `private static java.awt.PopupMenu popup`
+- `private static ij.ImageJ ij`
+- `private static java.applet.Applet applet`
+- `private java.util.Hashtable demoImagesTable`
+- `private static String ImageJPath`
+- `private static String pluginsPath`
+- `private static String macrosPath`
+- `private static java.util.Properties menus`
+- `private static java.util.Properties menuSeparators`
+- `private static java.awt.Menu pluginsMenu`
+- `private static java.awt.Menu saveAsMenu`
+- `private static java.awt.Menu shortcutsMenu`
+- `private static java.awt.Menu utilitiesMenu`
+- `private static java.awt.Menu macrosMenu`
+- `package static java.awt.Menu window`
+- `package static java.awt.Menu openRecentMenu`
+- `private static java.util.Hashtable pluginsTable`
+- `private static int nPlugins`
+- `private static int nMacros`
+- `private static java.util.Hashtable shortcuts`
+- `private static java.util.Hashtable macroShortcuts`
+- `private static java.util.Vector pluginsPrefs`
+- `package static int windowMenuItems2`
+- `private String error`
+- `private String jarError`
+- `private String pluginError`
+- `private boolean isJarErrorHeading`
+- `private static boolean installingJars`
+- `private static boolean duplicateCommand`
+- `private static java.util.Vector jarFiles`
+- `private java.util.Map menuEntry2jarFile`
+- `private static java.util.Vector macroFiles`
+- `private static int userPluginsIndex`
+- `private static boolean addSorted`
+- `private static int defaultFontSize`
+- `private static int fontSize`
+- `private static double scale`
+- `private static java.awt.Font cachedFont`
+- `package static boolean jnlp`
+- `public static int setMenuBarCount`
+- `package static final int RGB_STACK` = `10`
+- `package static final int HSB_STACK` = `11`
+- `package static final int LAB_STACK` = `12`
+- `package static final int HSB32_STACK` = `13`
+
+**Methods:**
+- `package Menus(ij.ImageJ, java.applet.Applet)`
+- `package String addMenuBar()`
+- `public static java.awt.Menu getExamplesMenu(java.awt.event.ActionListener)`
+- `private static void addExample(java.awt.Menu, String, String)`
+- `package void addOpenRecentSubMenu(java.awt.Menu)`
+- `package static void addItem(java.awt.Menu, String, int, boolean)`
+- `package void addPlugInItem(java.awt.Menu, String, String, int, boolean)`
+- `package java.awt.CheckboxMenuItem addCheckboxItem(java.awt.Menu, String, String)`
+- `package static java.awt.Menu addSubMenu(java.awt.Menu, String)`
+- `package static void addLuts(java.awt.Menu)`
+- `package static void addPluginItem(java.awt.Menu, String)`
+- `package void checkForDuplicate(String)`
+- `package void addPluginsMenu()`
+- `package void installPlugins()`
+- `package void installMacros()`
+- `package void installMacro(String)`
+- `package static int addPluginSeparatorIfNeeded(java.awt.Menu)`
+- `package static void addOrdered(java.awt.Menu, java.awt.MenuItem)`
+- `public static String getJarFileForMenuEntry(String)`
+- `package void installJarPlugins()`
+- `package void installJarPlugin(String, String)`
+- `package void addJarErrorHeading(String)`
+- `public static java.awt.Menu getImageJMenu(String)`
+- `private static java.awt.Menu getMenu(String)`
+- `private static java.awt.Menu getMenu(String, boolean)`
+- `package java.awt.Menu getPluginsSubmenu(String)`
+- `package String getSubmenuName(String)`
+- `package static void addItemSorted(java.awt.Menu, java.awt.MenuItem, int)`
+- `package static void addSeparator(java.awt.Menu)`
+- `package java.io.InputStream getConfigurationFile(String)`
+- `package java.io.InputStream autoGenerateConfigFile(String)`
+- `package String[] getStrippedPlugins(String[])`
+- `package void setupPluginsAndMacrosPaths()`
+- `public static synchronized String[] getPlugins()`
+- `private static void checkSubdirectory(String, String, java.util.Vector)`
+- `private static void installSubdirectorMacros(java.io.File, String)`
+- `private static boolean validMacroName(String, boolean)`
+- `package void installUserPlugin(String)`
+- `public void installUserPlugin(String, boolean)`
+- `package void installPopupMenu(ij.ImageJ)`
+- `public static java.awt.MenuBar getMenuBar()`
+- `public static java.awt.Menu getMacrosMenu()`
+- `public static java.awt.Menu getOpenRecentMenu()`
+- `public int getMacroCount()`
+- `public int getPluginCount()`
+- `public static void updateMenus()`
+- `package static boolean isColorLut(ij.ImagePlus)`
+- `package static String getImageJPath()`
+- `public static String getPlugInsPath()`
+- `public static String getMacrosPath()`
+- `public static java.util.Hashtable getCommands()`
+- `public static java.util.Hashtable getShortcuts()`
+- `public static java.util.Hashtable getMacroShortcuts()`
+- `package static synchronized void insertWindowMenuItem(java.awt.Window)`
+- `package static synchronized void addWindowMenuItem(ij.ImagePlus)`
+- `package static synchronized void removeWindowMenuItem(int)`
+- `public static synchronized void updateWindowMenuItem(String, String)`
+- `public static synchronized void updateWindowMenuItem(ij.ImagePlus, String, String)`
+- `public static synchronized void addOpenRecentItem(String)`
+- `public static java.awt.PopupMenu getPopupMenu()`
+- `public static java.awt.Menu getSaveAsMenu()`
+- `public static int installPlugin(String, char, String, String, ij.ImageJ)`
+- `public static int uninstallPlugin(String)`
+- `public static boolean commandInUse(String)`
+- `public static int convertShortcutToCode(String)`
+- `package void installStartupMacroSet()`
+- `package static boolean validShortcut(String)`
+- `public static boolean shortcutInUse(String)`
+- `public static void setFontSize(int)`
+- `public static int getFontSize()`
+- `public static java.awt.Font getFont()`
+- `public static java.awt.Font getFont(boolean)`
+- `public static java.awt.Font getCachedFont()`
+- `public static void savePreferences(java.util.Properties)`
+- `public static void updateImageJMenus()`
+- `public static void updateFont()`
+- `public static void add(String, String)`
+- `private static void fixFontSize(java.awt.MenuItem)`
+- `package static static {}`
+
+## `OtherInstance`
+- **Declaration**: `public class ij.OtherInstance`
+- **Meta**: Java classfile v52.0 | Source: `OtherInstance.java` | Fields: 5 | Methods: 9 | Inner classes: 2
+- **Key Strings**: `DISPLAY`, `java.io.tmpdir`, `ImageJ-`, `user.name`, `.stub`, `setReadable`, `setWritable`, `Java < 6 detected, trying chmod 0600`, `chmod`, `0600`
+
+**Fields:**
+- `private static final String DELIMETER` = `"~!~"`
+- `package static ij.OtherInstance$ImageJInstance stub`
+- `package static ij.OtherInstance$Implementation implementation`
+- `private static final String OPTIONS` = `"prefs.options"`
+- `private static final int RUN_SOCKET_LISTENER` = `4194304`
+
+**Methods:**
+- `public OtherInstance()`
+- `public static String getStubPath()`
+- `public static void makeFilePrivate(String)`
+- `public static boolean sendArguments(String[])`
+- `public static void startServer()`
+- `public static boolean isRMIEnabled()`
+- `protected static int getInt(java.util.Properties, String)`
+- `protected static java.util.Properties loadPrefs()`
+- `protected static String getPrefsDirectory()`
+
+### `OtherInstance$ImageJInstance`
+- **Declaration**: `interface ij.OtherInstance$ImageJInstance` implements `java.rmi.Remote`
+- **Meta**: Java classfile v52.0 | Source: `OtherInstance.java` | Fields: 0 | Methods: 1
+
+**Methods:**
+- `public abstract void sendArgument(String) throws java.rmi.RemoteException`
+
+
+### `OtherInstance$Implementation`
+- **Declaration**: `class ij.OtherInstance$Implementation` implements `ij.OtherInstance$ImageJInstance`
+- **Meta**: Java classfile v52.0 | Source: `OtherInstance.java` | Fields: 1 | Methods: 2
+- **Key Strings**: `SocketServer.sendArgument: "`, `open`, `macro`, `~!~`, `run`, `eval`, `user.dir`, `user.dir`
+
+**Fields:**
+- `package int counter`
+
+**Methods:**
+- `package OtherInstance$Implementation()`
+- `public void sendArgument(String)`
+
+
+## `Prefs`
+- **Declaration**: `public class ij.Prefs`
+- **Meta**: Java classfile v52.0 | Source: `Prefs.java` | Fields: 144 | Methods: 47
+- **Key Strings**: `Key must have a prefix`, `true`, `user.dir`, `IJ_Props.txt`, `/IJ_Props.txt`, `IJ_Props.txt not found in ij.jar or in`, `Error loading IJ_Props.txt`, `images.location`, `images.location2`, `gui.scale`
+
+**Fields:**
+- `public static final String PROPS_NAME` = `"IJ_Props.txt"`
+- `public static final String PREFS_NAME` = `"IJ_Prefs.txt"`
+- `public static final String DIR_IMAGE` = `"dir.image"`
+- `public static final String FCOLOR` = `"fcolor"`
+- `public static final String BCOLOR` = `"bcolor"`
+- `public static final String ROICOLOR` = `"roicolor"`
+- `public static final String SHOW_ALL_COLOR` = `"showcolor"`
+- `public static final String JPEG` = `"jpeg"`
+- `public static final String FPS` = `"fps"`
+- `public static final String DIV_BY_ZERO_VALUE` = `"div-by-zero"`
+- `public static final String NOISE_SD` = `"noise.sd"`
+- `public static final String MENU_SIZE` = `"menu.size"`
+- `public static final String GUI_SCALE` = `"gui.scale"`
+- `public static final String THREADS` = `"threads"`
+- `public static final String KEY_PREFIX` = `"."`
+- `private static final int USE_POINTER` = `1`
+- `private static final int ANTIALIASING` = `2`
+- `private static final int INTERPOLATE` = `4`
+- `private static final int ONE_HUNDRED_PERCENT` = `8`
+- `private static final int BLACK_BACKGROUND` = `16`
+- `private static final int JFILE_CHOOSER` = `32`
+- `private static final int UNUSED` = `64`
+- `private static final int BLACK_CANVAS` = `128`
+- `private static final int WEIGHTED` = `256`
+- `private static final int AUTO_MEASURE` = `512`
+- `private static final int REQUIRE_CONTROL` = `1024`
+- `private static final int USE_INVERTING_LUT` = `2048`
+- `private static final int ANTIALIASED_TOOLS` = `4096`
+- `private static final int INTEL_BYTE_ORDER` = `8192`
+- `private static final int DOUBLE_BUFFER` = `16384`
+- `private static final int NO_POINT_LABELS` = `32768`
+- `private static final int NO_BORDER` = `65536`
+- `private static final int SHOW_ALL_SLICE_ONLY` = `131072`
+- `private static final int COPY_HEADERS` = `262144`
+- `private static final int NO_ROW_NUMBERS` = `524288`
+- `private static final int MOVE_TO_MISC` = `1048576`
+- `private static final int ADD_TO_MANAGER` = `2097152`
+- `private static final int RUN_SOCKET_LISTENER` = `4194304`
+- `private static final int MULTI_POINT_MODE` = `8388608`
+- `private static final int ROTATE_YZ` = `16777216`
+- `private static final int FLIP_XZ` = `33554432`
+- `private static final int DONT_SAVE_HEADERS` = `67108864`
+- `private static final int DONT_SAVE_ROW_NUMBERS` = `134217728`
+- `private static final int NO_CLICK_TO_GC` = `268435456`
+- `private static final int AVOID_RESLICE_INTERPOLATION` = `536870912`
+- `private static final int KEEP_UNDO_BUFFERS` = `1073741824`
+- `public static final String OPTIONS` = `"prefs.options"`
+- `public static final String vistaHint` = `""`
+- `private static final int USE_SYSTEM_PROXIES` = `1`
+- `private static final int USE_FILE_CHOOSER` = `2`
+- `private static final int SUBPIXEL_RESOLUTION` = `4`
+- `private static final int ENHANCED_LINE_TOOL` = `8`
+- `private static final int SKIP_RAW_DIALOG` = `16`
+- `private static final int REVERSE_NEXT_PREVIOUS_ORDER` = `32`
+- `private static final int AUTO_RUN_EXAMPLES` = `64`
+- `private static final int SHOW_ALL_POINTS` = `128`
+- `private static final int DO_NOT_SAVE_WINDOW_LOCS` = `256`
+- `private static final int JFILE_CHOOSER_CHANGED` = `512`
+- `private static final int CANCEL_BUTTON_ON_RIGHT` = `1024`
+- `private static final int IGNORE_RESCALE_SLOPE` = `2048`
+- `private static final int NON_BLOCKING_DIALOGS` = `4096`
+- `private static final int FIXED_DICOM_SCALING` = `8192`
+- `private static final int CALIBRATE_CONVERSIONS` = `16384`
+- `public static final String OPTIONS2` = `"prefs.options2"`
+- `public static String separator`
+- `public static boolean usePointerCursor`
+- `public static boolean antialiasedText`
+- `public static boolean interpolateScaledImages`
+- `public static boolean open100Percent`
+- `public static boolean blackBackground`
+- `public static boolean useJFileChooser`
+- `public static boolean weightedColor`
+- `public static boolean blackCanvas`
+- `public static boolean pointAutoMeasure`
+- `public static boolean pointAutoNextSlice`
+- `public static boolean requireControlKey`
+- `public static boolean useInvertingLut`
+- `public static boolean antialiasedTools`
+- `public static boolean intelByteOrder`
+- `public static boolean doubleBuffer`
+- `public static boolean noPointLabels`
+- `public static boolean disableUndo`
+- `public static boolean noBorder`
+- `public static boolean showAllSliceOnly`
+- `public static boolean copyColumnHeaders`
+- `public static boolean noRowNumbers`
+- `public static boolean moveToMisc`
+- `public static boolean pointAddToManager`
+- `public static boolean pointAddToOverlay`
+- `public static boolean padEdges`
+- `public static boolean runSocketListener`
+- `public static boolean multiPointMode`
+- `public static boolean openDicomsAsFloat`
+- `public static boolean ignoreRescaleSlope`
+- `public static boolean fixedDicomScaling`
+- `public static boolean verticalProfile`
+- `public static boolean rotateYZ`
+- `public static boolean flipXZ`
+- `public static boolean dontSaveHeaders`
+- `public static boolean dontSaveRowNumbers`
+- `public static boolean noClickToGC`
+- `public static boolean reflexAngle`
+- `public static boolean avoidResliceInterpolation`
+- `public static boolean keepUndoBuffers`
+- `public static boolean useNamesAsLabels`
+- `public static boolean useSystemProxies`
+- `public static boolean useFileChooser`
+- `public static boolean subPixelResolution`
+- `public static boolean autoContrast`
+- `public static boolean enhancedLineTool`
+- `public static boolean keepArrowSelections`
+- `public static boolean paintDoubleBuffered`
+- `public static boolean skipRawDialog`
+- `public static boolean reverseNextPreviousOrder`
+- `public static boolean autoRunExamples`
+- `public static boolean showAllPoints`
+- `public static boolean setIJMenuBar`
+- `public static boolean alwaysOnTop`
+- `public static boolean splineFitLines`
+- `public static boolean doNotSaveWindowLocations`
+- `public static boolean jFileChooserSettingChanged`
+- `public static boolean convertToMicrons`
+- `public static boolean smoothWand`
+- `public static boolean closingAll`
+- `public static boolean dialogCancelButtonOnRight`
+- `public static boolean supportMacroUndo`
+- `public static boolean nonBlockingFilterDialogs`
+- `public static boolean autoLivePlots`
+- `public static boolean fullRange16bitInversions`
+- `public static boolean calibrateConversions`
+- `package static boolean commandLineMacro`
+- `package static java.util.Properties ijPrefs`
+- `package static java.util.Properties props`
+- `package static String prefsDir`
+- `package static String imagesURL`
+- `package static String ImageJDir`
+- `package static String pluginsDirProperty`
+- `package static int threads`
+- `package static int transparentIndex`
+- `private static boolean resetPreferences`
+- `private static double guiScale`
+- `private static java.util.Properties locKeys`
+- `private static String propertiesPath`
+- `private static String preferencesPath`
+
+**Methods:**
+- `public Prefs()`
+- `public static void set(String, String)`
+- `public static void set(String, int)`
+- `public static void set(String, double)`
+- `public static void set(String, boolean)`
+- `public static String get(String, String)`
+- `public static double get(String, double)`
+- `public static boolean get(String, boolean)`
+- `public static String load(Object, java.applet.Applet)`
+- `package static String loadAppletProps(java.io.InputStream, java.applet.Applet)`
+- `public static String getImagesURL()`
+- `public static void setImagesURL(String)`
+- `public static String getHomeDir()`
+- `public static String getImageJDir()`
+- `public static String getPluginsDirProperty()`
+- `public static String getPrefsDir()`
+- `package static void setHomeDir(String)`
+- `public static String getDefaultDirectory()`
+- `public static String getFileSeparator()`
+- `package static void loadPreferences()`
+- `package static boolean loadPrefs(String)`
+- `public static void savePreferences()`
+- `public static void resetPreferences()`
+- `package static void loadOptions()`
+- `package static void saveOptions(java.util.Properties)`
+- `public static void saveLocation(String, java.awt.Point)`
+- `public static java.awt.Point getLocation(String)`
+- `package static void savePluginPrefs(java.util.Properties)`
+- `public static void savePrefs(java.util.Properties, String) throws java.io.IOException`
+- `public static int getThreads()`
+- `public static void setThreads(int)`
+- `public static void setTransparentIndex(int)`
+- `public static int getTransparentIndex()`
+- `public static java.util.Properties getControlPanelProperties()`
+- `public static String defaultResultsExtension()`
+- `public static void setGuiScale(double)`
+- `public static double getGuiScale()`
+- `public static String getCustomPropsPath()`
+- `public static String getCustomPrefsPath()`
+- `public static String getString(String, String)`
+- `public static String getString(String)`
+- `public static int getInt(String, int)`
+- `public static double getDouble(String, double)`
+- `public static boolean getBoolean(String, boolean)`
+- `public static java.awt.Color getColor(String, java.awt.Color)`
+- `public static boolean commandLineMacro()`
+- `package static static {}`
+
+## `RecentOpener`
+- **Declaration**: `public class ij.RecentOpener` implements `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `RecentOpener.java` | Fields: 1 | Methods: 2
+- **Key Strings**: `RecentOpener`
+
+**Fields:**
+- `private String path`
+
+**Methods:**
+- `package RecentOpener(String)`
+- `public void run()`
+
+## `Undo`
+- **Declaration**: `public class ij.Undo`
+- **Meta**: Java classfile v52.0 | Source: `Undo.java` | Fields: 20 | Methods: 8
+- **Key Strings**: `Undo.setup:`, `Undo.undo:`
+
+**Fields:**
+- `public static final int NOTHING` = `0`
+- `public static final int FILTER` = `1`
+- `public static final int TYPE_CONVERSION` = `2`
+- `public static final int PASTE` = `3`
+- `public static final int COMPOUND_FILTER` = `4`
+- `public static final int COMPOUND_FILTER_DONE` = `5`
+- `public static final int TRANSFORM` = `6`
+- `public static final int OVERLAY_ADDITION` = `7`
+- `public static final int ROI` = `8`
+- `public static final int MACRO` = `9`
+- `private static int whatToUndo`
+- `private static int imageID`
+- `private static ij.process.ImageProcessor ipCopy`
+- `private static ij.ImagePlus impCopy`
+- `private static ij.measure.Calibration calCopy`
+- `private static ij.gui.Roi roiCopy`
+- `private static double displayRangeMin`
+- `private static double displayRangeMax`
+- `private static ij.process.LUT lutCopy`
+- `private static ij.gui.Overlay overlayCopy`
+
+**Methods:**
+- `public Undo()`
+- `public static void setup(int, ij.ImagePlus)`
+- `public static void saveOverlay(ij.ImagePlus)`
+- `public static void reset()`
+- `public static void undo()`
+- `private static void undoOverlay(ij.ImagePlus)`
+- `package static boolean swapImages(ij.ImagePlus, ij.ImagePlus)`
+- `package static static {}`
+
+## `VirtualStack`
+- **Declaration**: `public class ij.VirtualStack` extends `ij.ImageStack`
+- **Meta**: Java classfile v52.0 | Source: `VirtualStack.java` | Fields: 10 | Methods: 32
+- **Key Strings**: `8-bit`, `16-bit`, `RGB`, `32-bit`, `delay`, `fill`, `'fileName' is null!`, `VirtualStack(w,h,cm,path) constructor not used`, `Argument out of range:`, `Info`
+
+**Fields:**
+- `private static final int INITIAL_SIZE` = `100`
+- `private String path`
+- `private int nSlices`
+- `private String[] names`
+- `private String[] labels`
+- `private int bitDepth`
+- `private int delay`
+- `private java.util.Properties properties`
+- `private boolean generateData`
+- `private int[] indexes`
+
+**Methods:**
+- `public VirtualStack()`
+- `public VirtualStack(int, int)`
+- `public VirtualStack(int, int, java.awt.image.ColorModel, String)`
+- `public VirtualStack(int, int, int)`
+- `public VirtualStack(int, int, int, String)`
+- `public void addSlice(String)`
+- `public void addSlice(String, Object)`
+- `public void addSlice(String, ij.process.ImageProcessor)`
+- `public void addSlice(String, ij.process.ImageProcessor, int)`
+- `public void deleteSlice(int)`
+- `public void deleteLastSlice()`
+- `public Object getPixels(int)`
+- `public void setPixels(Object, int)`
+- `public ij.process.ImageProcessor getProcessor(int)`
+- `private void label(ij.process.ImageProcessor, String, java.awt.Color)`
+- `public int saveChanges(int)`
+- `public int size()`
+- `public int getSize()`
+- `public String getSliceLabel(int)`
+- `public Object[] getImageArray()`
+- `public void setSliceLabel(String, int)`
+- `public boolean isVirtual()`
+- `public void trim()`
+- `public String getDirectory()`
+- `public String getFileName(int)`
+- `public void setBitDepth(int)`
+- `public int getBitDepth()`
+- `public ij.ImageStack sortDicom(String[], String[], int)`
+- `public java.util.Properties getProperties()`
+- `public void setIndexes(int[])`
+- `public int translate(int)`
+- `public void reduce(int)`
+
+## `WindowManager`
+- **Declaration**: `public class ij.WindowManager`
+- **Meta**: Java classfile v52.0 | Source: `WindowManager.java` | Fields: 9 | Methods: 48
+- **Key Strings**: `selectImage`, `thread==null`, `UniqueName`, `Log`, `putBehind`, `Proxy`, `selectWindow`, `imageList is empty`, `activations list is empty`
+
+**Fields:**
+- `public static boolean checkForDuplicateName`
+- `private static java.util.Vector imageList`
+- `private static java.util.Vector activations`
+- `private static java.util.Vector nonImageList`
+- `private static ij.gui.ImageWindow currentWindow`
+- `private static java.awt.Window frontWindow`
+- `private static java.awt.Window frontTable`
+- `private static java.awt.Frame frontFrame`
+- `private static java.util.Hashtable tempImageTable`
+
+**Methods:**
+- `private WindowManager()`
+- `public static void setCurrentWindow(ij.gui.ImageWindow)`
+- `public static ij.gui.ImageWindow getCurrentWindow()`
+- `package static int getCurrentIndex()`
+- `public static ij.ImagePlus getCurrentImage()`
+- `public static void setTempCurrentImage(ij.ImagePlus)`
+- `public static void setTempCurrentImage(Thread, ij.ImagePlus)`
+- `private static ij.ImagePlus getActiveImage()`
+- `private static ij.ImagePlus getFocusManagerActiveImage()`
+- `public static int getWindowCount()`
+- `public static int getImageCount()`
+- `public static java.awt.Window getActiveWindow()`
+- `public static java.awt.Window getActiveTable()`
+- `public static java.awt.Frame getFrontWindow()`
+- `public static synchronized int[] getIDList()`
+- `public static synchronized String[] getImageTitles()`
+- `public static synchronized java.awt.Frame[] getNonImageWindows()`
+- `public static synchronized java.awt.Window[] getAllNonImageWindows()`
+- `public static synchronized String[] getNonImageTitles()`
+- `public static synchronized ij.ImagePlus getImage(int)`
+- `public static synchronized int getNthImageID(int)`
+- `public static synchronized ij.ImagePlus getImage(String)`
+- `public static synchronized void addWindow(java.awt.Window)`
+- `public static void addWindow(java.awt.Frame)`
+- `private static void addImageWindow(ij.gui.ImageWindow)`
+- `package static void checkForDuplicateName(ij.ImagePlus)`
+- `package static boolean isDuplicateName(String)`
+- `public static String getUniqueName(String)`
+- `public static String getUniqueName(ij.ImagePlus, String)`
+- `public static String makeUniqueName(String)`
+- `public static void removeWindow(java.awt.Window)`
+- `public static void removeWindow(java.awt.Frame)`
+- `private static void removeImageWindow(ij.gui.ImageWindow)`
+- `public static void setWindow(java.awt.Window)`
+- `public static void setWindow(java.awt.Frame)`
+- `public static synchronized boolean closeAllWindows()`
+- `private static boolean quittingViaMacro()`
+- `public static void putBehind()`
+- `public static ij.ImagePlus getTempCurrentImage()`
+- `public static java.awt.Window getWindow(String)`
+- `public static java.awt.Frame getFrame(String)`
+- `private static java.awt.Frame getImageWindow(String)`
+- `package static synchronized void activateWindow(String, java.awt.MenuItem)`
+- `public static synchronized void repaintImageWindows()`
+- `public static void showList()`
+- `public static void toFront(java.awt.Frame)`
+- `public static void toFront(java.awt.Window)`
+- `package static static {}`

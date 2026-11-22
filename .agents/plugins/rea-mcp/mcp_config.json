@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "rea": {
+      "command": "/home/jitm/.local/node-v24/bin/npx",
+      "args": [
+        "-y",
+        "rea-agents@latest",
+        "mcp"
+      ],
+      "env": {
+        "PATH": "/home/jitm/.local/node-v24/bin:/usr/local/bin:/usr/bin:/bin"
+      }
+    }
+  }
+}

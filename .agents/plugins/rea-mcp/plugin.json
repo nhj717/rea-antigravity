@@ -1,0 +1,5 @@
+{
+  "name": "rea-mcp",
+  "displayName": "REA MCP",
+  "description": "Workspace-scoped Reverse Engineering Assistant (rea) MCP server, active only in RE workspaces."
+}

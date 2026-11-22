@@ -1,0 +1,1234 @@
+# Package `ij.macro` — Complete Class & Method Catalog
+
+- **Source**: `/usr/share/java/ij.jar` (ImageJ 1.54g)
+- **Top-level classes**: 15 | **Inner classes**: 0 | **Total fields**: 468 | **Total methods**: 614
+
+## Class Index
+
+- `ij.macro.Debugger` — 6 fields, 1 methods
+- `ij.macro.ExtensionDescriptor` — 3 fields, 19 methods
+- `ij.macro.FunctionFinder` — 9 fields, 21 methods
+- `ij.macro.Functions` — 73 fields, 363 methods
+- `ij.macro.Interpreter` — 60 fields, 130 methods
+- `ij.macro.MacroConstants` — 267 fields, 1 methods
+- `ij.macro.MacroException` — 1 fields, 2 methods
+- `ij.macro.MacroExtension` — 5 fields, 2 methods
+- `ij.macro.MacroRunner` — 7 fields, 13 methods
+- `ij.macro.Program` — 16 fields, 25 methods
+- `ij.macro.ReturnException` — 4 fields, 1 methods
+- `ij.macro.StartupRunner` — 0 fields, 3 methods
+- `ij.macro.Symbol` — 3 fields, 4 methods
+- `ij.macro.Tokenizer` — 6 fields, 8 methods
+- `ij.macro.Variable` — 8 fields, 21 methods
+
+---
+
+## `Debugger`
+- **Declaration**: `public interface ij.macro.Debugger`
+- **Meta**: Java classfile v52.0 | Source: `Debugger.java` | Fields: 6 | Methods: 1
+
+**Fields:**
+- `public static final int NOT_DEBUGGING` = `0`
+- `public static final int STEP` = `1`
+- `public static final int TRACE` = `2`
+- `public static final int FAST_TRACE` = `3`
+- `public static final int RUN_TO_COMPLETION` = `4`
+- `public static final int RUN_TO_CARET` = `5`
+
+**Methods:**
+- `public abstract int debug(ij.macro.Interpreter, int)`
+
+## `ExtensionDescriptor`
+- **Declaration**: `public class ij.macro.ExtensionDescriptor`
+- **Meta**: Java classfile v52.0 | Source: `ExtensionDescriptor.java` | Fields: 3 | Methods: 19
+- **Key Strings**: `string`, `number`, `array`, `unknown`, `too many arguments (expected`, `')' expected`, `too few arguments, expected`, `but found`, `Expected string, but variable type is`, `Expected number, but variable type is`
+
+**Fields:**
+- `public String name`
+- `public int[] argTypes`
+- `public ij.macro.MacroExtension handler`
+
+**Methods:**
+- `public ExtensionDescriptor(String, int[], ij.macro.MacroExtension)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, int[])`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, int)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, int, int)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, int, int, int)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, int, int, int, int)`
+- `public static ij.macro.ExtensionDescriptor newDescriptor(String, ij.macro.MacroExtension, Integer[])`
+- `public static boolean isOptionalArg(int)`
+- `public static boolean isOutputArg(int)`
+- `public static int getRawType(int)`
+- `public boolean checkArguments(Object[])`
+- `public static String getTypeName(int)`
+- `private static String getVariableTypename(int)`
+- `private static Object[] convertArray(ij.macro.Variable[])`
+- `package ij.macro.Variable[] parseArgumentList(ij.macro.Functions)`
+- `public static Object convertVariable(ij.macro.Interpreter, int, ij.macro.Variable)`
+- `public static void convertOutputType(ij.macro.Variable, Object)`
+- `public String dispatch(ij.macro.Functions)`
+
+## `FunctionFinder`
+- **Declaration**: `public class ij.macro.FunctionFinder` implements `java.awt.event.TextListener`, `java.awt.event.WindowListener`, `java.awt.event.KeyListener`, `java.awt.event.ItemListener`, `java.awt.event.ActionListener`
+- **Meta**: Java classfile v52.0 | Source: `FunctionFinder.java` | Fields: 9 | Methods: 21
+- **Key Strings**: `/functions.html`, `"functions.html" not found in ij.jar`, `&quot;`, `<b>`, `</b>`, `ImageJ/macros/functions.html is corrupted`, `Built-in Functions`, `North`, `Center`, `Insert`
+
+**Fields:**
+- `private static String url`
+- `private static java.awt.Dialog dialog`
+- `private java.awt.TextField prompt`
+- `private java.awt.List functions`
+- `private java.awt.Button insertButton`
+- `private java.awt.Button infoButton`
+- `private java.awt.Button closeButton`
+- `private String[] commands`
+- `private ij.plugin.frame.Editor editor`
+
+**Methods:**
+- `public FunctionFinder(ij.plugin.frame.Editor)`
+- `public FunctionFinder()`
+- `public void populateList(String)`
+- `public void edPaste(String)`
+- `public void itemStateChanged(java.awt.event.ItemEvent)`
+- `protected void runFromLabel(String)`
+- `public void close()`
+- `public void closeAndRefocus()`
+- `public void keyPressed(java.awt.event.KeyEvent)`
+- `public void keyReleased(java.awt.event.KeyEvent)`
+- `public void keyTyped(java.awt.event.KeyEvent)`
+- `public void textValueChanged(java.awt.event.TextEvent)`
+- `public void actionPerformed(java.awt.event.ActionEvent)`
+- `public void windowClosing(java.awt.event.WindowEvent)`
+- `public void windowActivated(java.awt.event.WindowEvent)`
+- `public void windowDeactivated(java.awt.event.WindowEvent)`
+- `public void windowClosed(java.awt.event.WindowEvent)`
+- `public void windowOpened(java.awt.event.WindowEvent)`
+- `public void windowIconified(java.awt.event.WindowEvent)`
+- `public void windowDeiconified(java.awt.event.WindowEvent)`
+- `package static static {}`
+
+## `Functions`
+- **Declaration**: `public class ij.macro.Functions` implements `ij.macro.MacroConstants`, `ij.measure.Measurements`
+- **Meta**: Java classfile v52.0 | Source: `Functions.java` | Fields: 73 | Methods: 363
+- **Key Strings**: `Numeric function expected`, `String function expected`, `Array function expected`, `Variable function expected`, `'.' expected`, `Function name expected:`, `min`, `max`, `pow`, `atan2`
+
+**Fields:**
+- `package ij.macro.Interpreter interp`
+- `package ij.macro.Program pgm`
+- `package boolean updateNeeded`
+- `package boolean autoUpdate`
+- `package ij.process.ImageProcessor defaultIP`
+- `package ij.ImagePlus defaultImp`
+- `package int imageType`
+- `package boolean fontSet`
+- `package java.awt.Color globalColor`
+- `package double globalValue`
+- `package int globalLineWidth`
+- `package ij.gui.Plot plot`
+- `package static int plotID`
+- `package int justification`
+- `package java.awt.Font font`
+- `package ij.gui.GenericDialog gd`
+- `package java.io.PrintWriter writer`
+- `package boolean altKeyDown`
+- `package boolean shiftKeyDown`
+- `package boolean antialiasedText`
+- `package boolean nonScalableText`
+- `package StringBuffer buffer`
+- `package ij.plugin.frame.RoiManager roiManager`
+- `package java.util.Properties props`
+- `package ij.measure.CurveFitter fitter`
+- `package boolean showFitDialog`
+- `package boolean logFitResults`
+- `package boolean resultsPending`
+- `package ij.gui.Overlay offscreenOverlay`
+- `package ij.gui.Overlay overlayClipboard`
+- `package static ij.gui.Roi roiClipboard`
+- `package java.awt.geom.GeneralPath overlayPath`
+- `package boolean overlayDrawLabels`
+- `package ij.measure.ResultsTable currentTable`
+- `package ij.measure.ResultsTable unUpdatedTable`
+- `package boolean saveSettingsCalled`
+- `package boolean usePointerCursor`
+- `package boolean hideProcessStackDialog`
+- `package float divideByZeroValue`
+- `package int jpegQuality`
+- `package int saveLineWidth`
+- `package boolean doScaling`
+- `package boolean weightedColor`
+- `package double[] weights`
+- `package boolean interpolateScaledImages`
+- `package boolean open100Percent`
+- `package boolean blackCanvas`
+- `package boolean useJFileChooser`
+- `package boolean debugMode`
+- `package java.awt.Color foregroundColor`
+- `package java.awt.Color backgroundColor`
+- `package java.awt.Color roiColor`
+- `package boolean pointAutoMeasure`
+- `package boolean requireControlKey`
+- `package boolean useInvertingLut`
+- `package boolean disablePopup`
+- `package int measurements`
+- `package int decimalPlaces`
+- `package boolean blackBackground`
+- `package boolean autoContrast`
+- `package static ij.gui.WaitForUserDialog waitForUserDialog`
+- `package int pasteMode`
+- `package boolean expandableArrays`
+- `package int plotWidth`
+- `package int plotHeight`
+- `package int plotFontSize`
+- `package boolean plotInterpolate`
+- `package boolean plotNoGridLines`
+- `package boolean plotNoTicks`
+- `package boolean profileVerticalProfile`
+- `package boolean profileSubPixelResolution`
+- `package boolean waitForCompletion`
+- `package java.util.Random ran`
+
+**Methods:**
+- `package Functions(ij.macro.Interpreter, ij.macro.Program)`
+- `package void doFunction(int)`
+- `package final double getFunctionValue(int)`
+- `package String getStringFunction(int)`
+- `package ij.macro.Variable[] getArrayFunction(int)`
+- `package ij.macro.Variable getVariableFunction(int)`
+- `private void setLineWidth(int)`
+- `private double doMath()`
+- `package final double math(int)`
+- `package final double math2(int)`
+- `package final String getString()`
+- `package final boolean isStringFunction()`
+- `package final double getArg()`
+- `package final double getFirstArg()`
+- `package final double getNextArg()`
+- `package final double getLastArg()`
+- `package String getStringArg()`
+- `package final String getFirstString()`
+- `package final String getNextString()`
+- `package final String getLastString()`
+- `package boolean getBooleanArg()`
+- `package final ij.macro.Variable getVariableArg()`
+- `package final ij.macro.Variable getFirstVariable()`
+- `package final ij.macro.Variable getNextVariable()`
+- `package final ij.macro.Variable getLastVariable()`
+- `package final ij.macro.Variable getVariable()`
+- `package final ij.macro.Variable getFirstArrayVariable()`
+- `package final ij.macro.Variable getNextArrayVariable()`
+- `package final ij.macro.Variable getLastArrayVariable()`
+- `package final ij.macro.Variable getArrayVariable()`
+- `package final double[] getFirstArray()`
+- `package final double[] getNextArray()`
+- `package final double[] getLastArray()`
+- `package double[] getNumericArray()`
+- `package String[] getStringArray()`
+- `package ij.macro.Variable[] getArray()`
+- `private java.awt.Color getColor()`
+- `package void checkIndex(int, int, int)`
+- `package void doRun()`
+- `private void selectWindow()`
+- `package void setForegroundColor()`
+- `package void setBackgroundColor()`
+- `package void setColor()`
+- `package void setColor(double)`
+- `package void makeLine()`
+- `package void makeArrow()`
+- `package void makeOval()`
+- `package void makeRectangle()`
+- `package void makeRotatedRectangle()`
+- `package ij.ImagePlus getImage()`
+- `package void resetImage()`
+- `package ij.process.ImageProcessor getProcessor()`
+- `package int getType()`
+- `package void setPixel()`
+- `package double getPixel()`
+- `package void setZCoordinate()`
+- `package void moveTo()`
+- `package void lineTo()`
+- `package void drawLine()`
+- `package void doIPMethod(int)`
+- `package void updateAndDraw()`
+- `package void updateDisplay()`
+- `package void drawString()`
+- `package void setFont(ij.process.ImageProcessor)`
+- `package void setJustification()`
+- `package void changeValues()`
+- `package void requires()`
+- `package double random()`
+- `package double getResult(ij.measure.ResultsTable)`
+- `package String getResultString(ij.measure.ResultsTable)`
+- `package String getResultLabel()`
+- `private ij.measure.ResultsTable getResultsTable(boolean)`
+- `package void setResult(ij.measure.ResultsTable)`
+- `package void updateResults()`
+- `package double getNumber()`
+- `package double getBoolean()`
+- `package String getStringDialog()`
+- `package String d2s()`
+- `package String toString(int)`
+- `package double getStackSize()`
+- `package double getImageCount()`
+- `package double getResultsCount()`
+- `package void getCoordinates()`
+- `package ij.macro.Variable[] getProfile()`
+- `package ij.macro.Variable[] split()`
+- `package ij.macro.Variable[] getFileList()`
+- `package ij.macro.Variable[] newArray()`
+- `package String fromCharCode()`
+- `package String getInfo()`
+- `package String getInfo(String)`
+- `private String getWindowTitle()`
+- `private String getWindowType()`
+- `package String getWindowContents()`
+- `package String getImageInfo()`
+- `public String getDirectory()`
+- `package double getSelectionType()`
+- `package void showMessage(boolean)`
+- `package double lengthOf()`
+- `package void getCursorLoc()`
+- `package void getLine()`
+- `package void getVoxelSize()`
+- `package void getHistogram()`
+- `package void getLut()`
+- `package void setLut()`
+- `package void getThreshold()`
+- `package void getPixelSize()`
+- `package void makeSelection()`
+- `package double doPlot()`
+- `package double setPlotOptions(ij.gui.Plot)`
+- `package double getPlotValues()`
+- `package double showPlotValues(boolean)`
+- `package double newPlot()`
+- `package double showPlot()`
+- `package double updatePlot()`
+- `package double addPlotText(ij.gui.Plot)`
+- `package double drawPlotLine(boolean)`
+- `package double drawPlotVectors()`
+- `package double drawShapes()`
+- `package double setPlotColor(ij.gui.Plot)`
+- `package double setPlotBackgroundColor(ij.gui.Plot)`
+- `package double setPlotFontSize(ij.gui.Plot, boolean)`
+- `package double setPlotFormatFlags(ij.gui.Plot)`
+- `package double fromPlot(ij.gui.Plot, char)`
+- `package double addPlotLegend(ij.gui.Plot)`
+- `package double getPlotLimits(ij.gui.Plot)`
+- `package double getPlotFrameBounds(ij.gui.Plot)`
+- `package double makeHighResolution(ij.gui.Plot)`
+- `package double addToPlot(ij.gui.Plot)`
+- `package double replacePlot(ij.gui.Plot)`
+- `package double enableLivePlot(ij.gui.Plot)`
+- `package void getBounds(boolean)`
+- `package String substring(String)`
+- `private String getStringFunctionArg(String)`
+- `package int indexOf(String)`
+- `package int startsWithEndsWith(int)`
+- `package double isActive()`
+- `package double isOpen()`
+- `package boolean isOpen(String)`
+- `package boolean isStringArg()`
+- `package void exit()`
+- `private void showStatus()`
+- `package void showProgress()`
+- `package void saveSettings()`
+- `package void restoreSettings()`
+- `package void setKeyDown()`
+- `package void abortPluginOrMacro()`
+- `package void open()`
+- `package double roiManager()`
+- `package boolean isArrayArg()`
+- `package double setMultipleIndexes(ij.plugin.frame.RoiManager)`
+- `package void setFont()`
+- `package void getMinAndMax()`
+- `package void selectImage()`
+- `package void selectImage(String)`
+- `package void notFound(String)`
+- `package void selectWindowManagerImage(String)`
+- `package void close()`
+- `package void setBatchMode()`
+- `package void displayBatchModeImage(ij.ImagePlus)`
+- `package void setLocation()`
+- `package void setSlice()`
+- `package void newImage()`
+- `package void saveAs()`
+- `package double getZoom()`
+- `package void setAutoThreshold()`
+- `package double parseDouble(String)`
+- `package double parseInt()`
+- `package void print()`
+- `package void printToWindow(String)`
+- `package void handleEditorCommand(ij.plugin.frame.Editor, String)`
+- `package void handleTextWindowCommand(ij.text.TextWindow, String)`
+- `package double isKeyDown()`
+- `package String runMacro(boolean)`
+- `package void setThreshold()`
+- `package void drawOrFill(int)`
+- `package double getScreenDimension(int)`
+- `package void getStatistics(boolean)`
+- `package String replace(String)`
+- `package String trim()`
+- `package void floodFill()`
+- `package void restorePreviousTool()`
+- `package void setVoxelSize()`
+- `package void getLocationAndSize()`
+- `package String doDialog()`
+- `package void addCheckboxGroup(ij.gui.GenericDialog)`
+- `package void addRadioButtonGroup(ij.gui.GenericDialog)`
+- `package void getDateAndTime()`
+- `package void setMetadata()`
+- `package String getMetadata()`
+- `package ij.ImagePlus getImageArg()`
+- `package void imageCalculator()`
+- `package void setRGBWeights()`
+- `private void makePolygon()`
+- `package void updateRoi(ij.gui.Roi)`
+- `package String doFile()`
+- `private void openSequence()`
+- `package String nameWithoutExtension()`
+- `package boolean checkPath(java.io.File)`
+- `package String openDialog()`
+- `package void setSelectionName()`
+- `package String selectionName()`
+- `package String openFile()`
+- `package String openAsString()`
+- `package String openAsRawString()`
+- `package String closeFile()`
+- `public static String copyFile(java.io.File, java.io.File)`
+- `package String call()`
+- `package ij.macro.Variable[] getFontList()`
+- `package void setOption()`
+- `package void setMeasurementOption(String)`
+- `package void showText()`
+- `package ij.macro.Variable[] newMenu()`
+- `package void setSelectionLocation()`
+- `package double is()`
+- `package final boolean getCapsLockState()`
+- `package ij.macro.Variable[] getList()`
+- `package String doString()`
+- `private String format()`
+- `private String join()`
+- `private StringBuilder joinArray(ij.macro.Variable[], String)`
+- `private String showString()`
+- `private String getResultsHeadings()`
+- `private String appendToBuffer()`
+- `private String copyStringToClipboard()`
+- `private String getClipboardContents()`
+- `private String copyResults()`
+- `private String resetBuffer()`
+- `private String getBuffer()`
+- `private void doCommand()`
+- `private void getDimensions()`
+- `public static void registerExtensions(ij.macro.MacroExtension)`
+- `package String doExt()`
+- `package String exec()`
+- `package double getValue()`
+- `package double getColorValue(java.awt.Color)`
+- `package double doStack()`
+- `private double setOrthoViews()`
+- `private double getOrthoViewsIDs()`
+- `private double getOrthoViews()`
+- `package void getStackUnits(ij.measure.Calibration)`
+- `package void setStackUnits(ij.ImagePlus)`
+- `package void getStackStatistics(ij.ImagePlus, boolean)`
+- `package void getActiveChannels(ij.ImagePlus)`
+- `package void toggleChannel(ij.ImagePlus, int)`
+- `package void setDisplayMode(ij.ImagePlus, String)`
+- `package void swapStackImages(ij.ImagePlus)`
+- `package void getDisplayMode(ij.ImagePlus)`
+- `package void getPosition(ij.ImagePlus)`
+- `package void setPosition(ij.ImagePlus)`
+- `package void setDimensions(ij.ImagePlus)`
+- `package void setTool()`
+- `package String doToString()`
+- `package double matches(String)`
+- `package void waitForUser()`
+- `package void abortDialog()`
+- `package double getStringWidth()`
+- `package String doList()`
+- `package void listToArrays(String[], String[])`
+- `package void setCommands()`
+- `package void setMeasurements()`
+- `package void makePoint()`
+- `package void makeText()`
+- `package void makeEllipse()`
+- `package double fit()`
+- `package double fitCurve(boolean)`
+- `package double getEquation()`
+- `package void setMinAndMax()`
+- `package String debug()`
+- `package ij.macro.Variable[] doArray()`
+- `package ij.macro.Variable[] filterArray()`
+- `package ij.macro.Variable[] deleteArrayIndex()`
+- `package ij.macro.Variable[] deleteArrayValue()`
+- `package ij.macro.Variable[] fourierArray()`
+- `package ij.macro.Variable[] printArray()`
+- `package ij.macro.Variable[] concatArray()`
+- `package ij.macro.Variable[] sliceArray()`
+- `package ij.macro.Variable[] copyArray()`
+- `package ij.macro.Variable[] duplicate(ij.macro.Variable[])`
+- `package ij.macro.Variable[] trimArray()`
+- `package ij.macro.Variable[] sortArray()`
+- `package ij.macro.Variable[] getRankPositions()`
+- `package ij.macro.Variable[] getArrayStatistics()`
+- `package ij.macro.Variable[] getSequence()`
+- `package ij.macro.Variable[] fillArray()`
+- `package ij.macro.Variable[] resampleArray()`
+- `package ij.macro.Variable[] reverseArray()`
+- `package ij.macro.Variable[] rotateArray()`
+- `package ij.macro.Variable[] findArrayMaxima(boolean)`
+- `package ij.macro.Variable[] getVertexAngles()`
+- `package ij.macro.Variable[] showArray()`
+- `package double charCodeAt()`
+- `package void doWand()`
+- `private String doIJ()`
+- `private String checksum()`
+- `private String pad()`
+- `private void renameResults()`
+- `package double overlay()`
+- `private double activateSelection(ij.ImagePlus, ij.gui.Overlay, boolean)`
+- `private double getOverlayElementBounds(ij.gui.Overlay)`
+- `package double overlayAddSelection(ij.ImagePlus, ij.gui.Overlay)`
+- `package double overlaySetPosition(ij.gui.Overlay)`
+- `package double overlaySetFillColor(ij.gui.Overlay)`
+- `package double overlayMoveTo()`
+- `package double overlayLineTo()`
+- `package double overlayDrawLine()`
+- `package double overlayDrawRectOrEllipse(ij.ImagePlus, boolean)`
+- `package double overlayDrawString(ij.ImagePlus)`
+- `package double addDrawing(ij.ImagePlus)`
+- `package void addDrawingToOverlay(ij.ImagePlus)`
+- `package void addRoi(ij.ImagePlus, ij.gui.Roi)`
+- `package double showOverlay(ij.ImagePlus)`
+- `package double hideOverlay(ij.ImagePlus)`
+- `package double overlaySelectable(ij.ImagePlus)`
+- `package double removeOverlay(ij.ImagePlus)`
+- `package double clearOverlay(ij.ImagePlus)`
+- `private ij.macro.Variable doTable()`
+- `private ij.macro.Variable setTableLocAndSize()`
+- `private ij.macro.Variable setSelection()`
+- `private ij.macro.Variable getSelectionStart()`
+- `private ij.macro.Variable getSelectionEnd()`
+- `private ij.macro.Variable setTableValue()`
+- `private ij.macro.Variable setTableColumn()`
+- `private ij.macro.Variable updateTable()`
+- `private ij.macro.Variable resetTable()`
+- `private void waitUntilActivated(String)`
+- `private void toFront(String)`
+- `private ij.macro.Variable applyMacroToTable()`
+- `private ij.macro.Variable deleteRows()`
+- `private ij.macro.Variable deleteColumn()`
+- `private ij.macro.Variable getColumn()`
+- `private ij.macro.Variable columnExists()`
+- `private ij.macro.Variable renameColumn()`
+- `private ij.macro.Variable showRowNumbers(boolean)`
+- `private ij.macro.Variable saveColumnHeaders()`
+- `private ij.macro.Variable sortTable()`
+- `private ij.macro.Variable saveTable()`
+- `private ij.macro.Variable openTable()`
+- `private ij.macro.Variable getAllHeadings()`
+- `private String getTitle()`
+- `private String getTitleArg()`
+- `private ij.measure.ResultsTable getResultsTable(String)`
+- `private ij.measure.ResultsTable getRT(String)`
+- `package final double selectionContains()`
+- `package void getDisplayedArea()`
+- `package void toScaled()`
+- `package void toUnscaled()`
+- `private ij.macro.Variable doRoi()`
+- `package void setRoiPosition(ij.gui.Roi)`
+- `package void getRoiPosition(ij.gui.Roi)`
+- `private ij.macro.Variable getFeretPoints(ij.gui.Roi)`
+- `private java.awt.Color getRoiColor()`
+- `private void getContainedPoints(ij.gui.Roi)`
+- `private ij.macro.Variable getSplineAnchors(ij.gui.Roi)`
+- `private ij.macro.Variable setSplineAnchors(ij.ImagePlus, boolean)`
+- `private ij.macro.Variable doRoiManager()`
+- `private void setRoiManagerPosition(ij.plugin.frame.RoiManager)`
+- `private ij.macro.Variable doProperty()`
+- `private void setPropertiesFromString(java.util.Properties)`
+- `private String getPropertiesAsString(java.util.Properties)`
+- `package static boolean isStringFunction(String, int)`
+- `private ij.macro.Variable doImage()`
+- `private ij.macro.Variable doColor()`
+- `private ij.macro.Variable setForegroundOrBackground(boolean)`
+
+## `Interpreter`
+- **Declaration**: `public class ij.macro.Interpreter` implements `ij.macro.MacroConstants`
+- **Meta**: Java classfile v52.0 | Source: `Interpreter.java` | Fields: 60 | Methods: 130
+- **Key Strings**: `Else without if`, `NaN`, `[aborted]`, `Statement cannot begin with '`, `';' expected`, `.0`, `Too many arguments`, `No return value`, `argument`, `expected`
+
+**Fields:**
+- `package static final int STACK_SIZE` = `1000`
+- `package static final int MAX_ARGS` = `20`
+- `package int pc`
+- `package int token`
+- `package int tokenAddress`
+- `package double tokenValue`
+- `package String tokenString`
+- `package boolean looseSyntax`
+- `package int lineNumber`
+- `package boolean statusUpdated`
+- `package boolean showingProgress`
+- `package boolean keysSet`
+- `package boolean checkingType`
+- `package int prefixValue`
+- `package ij.macro.Variable[] stack`
+- `package int topOfStack`
+- `package int topOfGlobals`
+- `package int startOfLocals`
+- `package static volatile ij.macro.Interpreter instance`
+- `package static volatile ij.macro.Interpreter previousInstance`
+- `public static boolean batchMode`
+- `package static java.util.Vector imageTable`
+- `package static java.util.Vector imageActivations`
+- `package volatile boolean done`
+- `package ij.macro.Program pgm`
+- `package ij.macro.Functions func`
+- `package boolean inFunction`
+- `package String macroName`
+- `package String argument`
+- `package String returnValue`
+- `package boolean calledMacro`
+- `package boolean batchMacro`
+- `package double[] rgbWeights`
+- `package boolean inPrint`
+- `package static String additionalFunctions`
+- `package ij.macro.Debugger debugger`
+- `package int debugMode`
+- `package boolean showDebugFunctions`
+- `package static boolean showVariables`
+- `package boolean wasError`
+- `package ij.ImagePlus batchMacroImage`
+- `package boolean inLoop`
+- `package int loopDepth`
+- `package static boolean tempShowMode`
+- `package boolean waitingForUser`
+- `package int selectCount`
+- `package static ij.text.TextWindow arrayWindow`
+- `package int inspectStkIndex`
+- `package int inspectSymIndex`
+- `package boolean evaluating`
+- `package ij.measure.ResultsTable applyMacroTable`
+- `package int errorCount`
+- `package volatile boolean ignoreErrors`
+- `package String errorMessage`
+- `package String evalOutput`
+- `package int[] callStack`
+- `package int callDepth`
+- `package ij.macro.ReturnException returnException`
+- `private static String[] prevVars`
+- `private static ij.macro.Interpreter lastInterp`
+
+**Methods:**
+- `public Interpreter()`
+- `public void run(String)`
+- `public String run(String, String)`
+- `public String eval(String)`
+- `private void reuseSymbolTable()`
+- `public void run(ij.macro.Program)`
+- `public void run(int)`
+- `public void runMacro(ij.macro.Program, int, String)`
+- `public ij.ImagePlus runBatchMacro(String, ij.ImagePlus)`
+- `public void saveGlobals(ij.macro.Program)`
+- `package void saveGlobals2(ij.macro.Program)`
+- `package final void getToken()`
+- `package final int nextToken()`
+- `package final int nextNextToken()`
+- `package final void putTokenBack()`
+- `package void doStatements()`
+- `package final void doStatement()`
+- `private void doStringFunction()`
+- `package void log(String)`
+- `private void growCallStack(int)`
+- `package ij.macro.Variable runUserFunction()`
+- `package int pushArgs()`
+- `package void setupArgs(int)`
+- `package void doReturn()`
+- `package void doFor()`
+- `package void doWhile()`
+- `package void doDo()`
+- `package final void doBlock()`
+- `package final void skipStatement()`
+- `package final void skipBlock()`
+- `package final void skipParens()`
+- `package final void skipSimpleStatement()`
+- `package void skipFunction()`
+- `package void runFirstMacro()`
+- `package void skipMacro()`
+- `package final void doAssignment()`
+- `package int getExpressionType()`
+- `package final void doNumericStringAssignment()`
+- `package final void doArrayElementAssignment()`
+- `package final void doUserFunctionAssignment()`
+- `package boolean isSimpleFunctionCall(boolean)`
+- `package final void doStringAssignment()`
+- `package final void doArrayAssignment()`
+- `package final void doIf()`
+- `package final boolean getBoolean()`
+- `package final double getLogicalExpression()`
+- `package final double getBooleanExpression()`
+- `private boolean numericStringFunction(int)`
+- `package boolean isString(int)`
+- `package double compareStrings(String, String, int)`
+- `package final double getAssignmentExpression()`
+- `package final void checkBoolean(double)`
+- `package void doVar()`
+- `package final void getLeftParen()`
+- `package final void getRightParen()`
+- `package final void getParens()`
+- `package final void getComma()`
+- `package void error(String)`
+- `package void showError(String, String, String[])`
+- `public ij.text.TextWindow updateDebugWindow(String[], ij.text.TextWindow)`
+- `private String[] markChanges(String[])`
+- `package String getErrorLine()`
+- `package final String getString()`
+- `package final String getStringTerm()`
+- `private String toString(double)`
+- `package final boolean isStringFunction()`
+- `package final double getExpression()`
+- `package final double getTerm()`
+- `package final double getFactor()`
+- `private double getNumericStringFunction(String)`
+- `package final ij.macro.Variable getArrayElement(ij.macro.Variable)`
+- `package final double runNumericFunction(ij.macro.Variable)`
+- `package final double getStringExpression()`
+- `package final ij.macro.Variable lookupLocalVariable(int)`
+- `package final ij.macro.Variable lookupVariable(int)`
+- `package ij.macro.Variable push(ij.macro.Variable, ij.macro.Interpreter)`
+- `package void pushGlobals()`
+- `package ij.macro.Variable push(int, double, String, ij.macro.Interpreter)`
+- `package void trimStack(int, int)`
+- `package final ij.macro.Variable lookupVariable()`
+- `package final String lookupStringVariable()`
+- `private String runStringFunction(String)`
+- `package int getIndex()`
+- `package void undefined()`
+- `package void dump()`
+- `package void dumpStack()`
+- `package void finishUp()`
+- `public static void abort()`
+- `package static void abortPrevious()`
+- `public static void abort(ij.macro.Interpreter)`
+- `public void abortMacro()`
+- `public void abort(String)`
+- `private synchronized void shutdown()`
+- `private void abortAllMacroThreads()`
+- `public static ij.macro.Interpreter getInstance()`
+- `package static void setInstance(ij.macro.Interpreter)`
+- `package static void setBatchMode(boolean)`
+- `public static boolean isBatchMode()`
+- `public static void addBatchModeImage(ij.ImagePlus)`
+- `public static void removeBatchModeImage(ij.ImagePlus)`
+- `public static void activateImage(ij.ImagePlus)`
+- `public static int[] getBatchModeImageIDs()`
+- `public static int getBatchModeImageCount()`
+- `public static ij.ImagePlus getBatchModeImage(int)`
+- `public static ij.ImagePlus getLastBatchModeImage()`
+- `public static void setAdditionalFunctions(String)`
+- `public static String getAdditionalFunctions()`
+- `public static ij.plugin.frame.RoiManager getBatchModeRoiManager()`
+- `public static boolean isBatchModeRoiManager()`
+- `public void setDebugger(ij.macro.Debugger)`
+- `public ij.macro.Debugger getDebugger()`
+- `public void setDebugMode(int)`
+- `public int getLineNumber()`
+- `public String[] getVariables()`
+- `public String[] getVariableNames()`
+- `public boolean done()`
+- `public boolean wasError()`
+- `public void setVariable(String, double)`
+- `public void setVariable(String, String)`
+- `public double getVariable(String)`
+- `public double getVariable2(String)`
+- `public String getStringVariable(String)`
+- `public String getVariableAsString(String)`
+- `public void showArrayInspector(int)`
+- `public void updateArrayInspector()`
+- `package static void setTempShowMode(boolean)`
+- `public static boolean nonBatchMacroRunning()`
+- `public void setApplyMacroTable(ij.measure.ResultsTable)`
+- `public void setIgnoreErrors(boolean)`
+- `public String getErrorMessage()`
+
+## `MacroConstants`
+- **Declaration**: `public interface ij.macro.MacroConstants`
+- **Meta**: Java classfile v52.0 | Source: `MacroConstants.java` | Fields: 267 | Methods: 1
+- **Key Strings**: `macro`, `var`, `if`, `else`, `while`, `do`, `for`, `function`, `return`, `true`
+
+**Fields:**
+- `public static final int TOK_SHIFT` = `12`
+- `public static final int TOK_MASK` = `4095`
+- `public static final int PLUS_PLUS` = `1`
+- `public static final int MINUS_MINUS` = `2`
+- `public static final int EQ` = `3`
+- `public static final int NEQ` = `4`
+- `public static final int GT` = `5`
+- `public static final int GTE` = `6`
+- `public static final int LT` = `7`
+- `public static final int LTE` = `8`
+- `public static final int PLUS_EQUAL` = `9`
+- `public static final int MINUS_EQUAL` = `10`
+- `public static final int MUL_EQUAL` = `11`
+- `public static final int DIV_EQUAL` = `12`
+- `public static final int LOGICAL_AND` = `13`
+- `public static final int LOGICAL_OR` = `14`
+- `public static final int SHIFT_RIGHT` = `15`
+- `public static final int SHIFT_LEFT` = `16`
+- `public static final int EOF` = `128`
+- `public static final int WORD` = `129`
+- `public static final int NUMBER` = `130`
+- `public static final int NOP` = `131`
+- `public static final int STRING_CONSTANT` = `133`
+- `public static final int PREDEFINED_FUNCTION` = `134`
+- `public static final int NUMERIC_FUNCTION` = `135`
+- `public static final int STRING_FUNCTION` = `136`
+- `public static final int ARRAY_FUNCTION` = `137`
+- `public static final int USER_FUNCTION` = `138`
+- `public static final int ARRAY` = `139`
+- `public static final int VARIABLE_FUNCTION` = `140`
+- `public static final String[] keywords`
+- `public static final int MACRO` = `200`
+- `public static final int VAR` = `201`
+- `public static final int IF` = `202`
+- `public static final int ELSE` = `203`
+- `public static final int WHILE` = `204`
+- `public static final int DO` = `205`
+- `public static final int FOR` = `206`
+- `public static final int FUNCTION` = `207`
+- `public static final int RETURN` = `208`
+- `public static final int TRUE` = `209`
+- `public static final int FALSE` = `210`
+- `public static final int PI` = `211`
+- `public static final int NaN` = `212`
+- `public static final int BREAK` = `213`
+- `public static final int CONTINUE` = `214`
+- `public static final int[] keywordIDs`
+- `public static final int RUN` = `300`
+- `public static final int INVERT` = `301`
+- `public static final int SELECT` = `302`
+- `public static final int WAIT` = `303`
+- `public static final int BEEP` = `304`
+- `public static final int RESET_MIN_MAX` = `305`
+- `public static final int RESET_THRESHOLD` = `306`
+- `public static final int PRINT` = `307`
+- `public static final int WRITE` = `308`
+- `public static final int DO_WAND` = `309`
+- `public static final int SET_MIN_MAX` = `310`
+- `public static final int SET_THRESHOLD` = `311`
+- `public static final int SET_TOOL` = `312`
+- `public static final int SET_FOREGROUND` = `313`
+- `public static final int SET_BACKGROUND` = `314`
+- `public static final int MAKE_LINE` = `315`
+- `public static final int MAKE_OVAL` = `316`
+- `public static final int MAKE_RECTANGLE` = `317`
+- `public static final int DUMP` = `318`
+- `public static final int MOVE_TO` = `319`
+- `public static final int LINE_TO` = `320`
+- `public static final int DRAW_LINE` = `321`
+- `public static final int REQUIRES` = `322`
+- `public static final int AUTO_UPDATE` = `323`
+- `public static final int UPDATE_DISPLAY` = `324`
+- `public static final int DRAW_STRING` = `325`
+- `public static final int SET_PASTE_MODE` = `326`
+- `public static final int DO_COMMAND` = `327`
+- `public static final int SHOW_STATUS` = `328`
+- `public static final int SHOW_PROGRESS` = `329`
+- `public static final int SHOW_MESSAGE` = `330`
+- `public static final int PUT_PIXEL` = `331`
+- `public static final int SET_PIXEL` = `332`
+- `public static final int SNAPSHOT` = `333`
+- `public static final int RESET` = `334`
+- `public static final int FILL` = `335`
+- `public static final int SET_COLOR` = `336`
+- `public static final int SET_LINE_WIDTH` = `337`
+- `public static final int CHANGE_VALUES` = `338`
+- `public static final int SELECT_IMAGE` = `339`
+- `public static final int EXIT` = `340`
+- `public static final int SET_LOCATION` = `341`
+- `public static final int GET_CURSOR_LOC` = `342`
+- `public static final int GET_LINE` = `343`
+- `public static final int GET_VOXEL_SIZE` = `344`
+- `public static final int GET_HISTOGRAM` = `345`
+- `public static final int GET_STATISTICS` = `346`
+- `public static final int GET_BOUNDING_RECT` = `347`
+- `public static final int GET_LUT` = `348`
+- `public static final int SET_LUT` = `349`
+- `public static final int GET_COORDINATES` = `350`
+- `public static final int SHOW_MESSAGE_WITH_CANCEL` = `351`
+- `public static final int MAKE_SELECTION` = `352`
+- `public static final int SET_RESULT` = `353`
+- `public static final int UPDATE_RESULTS` = `354`
+- `public static final int SET_BATCH_MODE` = `355`
+- `public static final int SET_JUSTIFICATION` = `357`
+- `public static final int SET_Z_COORDINATE` = `358`
+- `public static final int GET_THRESHOLD` = `359`
+- `public static final int GET_PIXEL_SIZE` = `360`
+- `public static final int SETUP_UNDO` = `361`
+- `public static final int SAVE_SETTINGS` = `362`
+- `public static final int RESTORE_SETTINGS` = `363`
+- `public static final int SET_KEY_DOWN` = `364`
+- `public static final int OPEN` = `365`
+- `public static final int SET_FONT` = `366`
+- `public static final int GET_MIN_AND_MAX` = `367`
+- `public static final int CLOSE` = `368`
+- `public static final int SET_SLICE` = `369`
+- `public static final int NEW_IMAGE` = `370`
+- `public static final int SAVE_AS` = `371`
+- `public static final int SAVE` = `372`
+- `public static final int SET_AUTO_THRESHOLD` = `373`
+- `public static final int RENAME` = `374`
+- `public static final int GET_BOUNDS` = `375`
+- `public static final int FILL_RECT` = `376`
+- `public static final int GET_RAW_STATISTICS` = `377`
+- `public static final int FLOOD_FILL` = `378`
+- `public static final int RESTORE_PREVIOUS_TOOL` = `379`
+- `public static final int SET_VOXEL_SIZE` = `380`
+- `public static final int GET_LOCATION_AND_SIZE` = `381`
+- `public static final int GET_DATE_AND_TIME` = `382`
+- `public static final int SET_METADATA` = `383`
+- `public static final int CALCULATOR` = `384`
+- `public static final int SET_RGB_WEIGHTS` = `385`
+- `public static final int MAKE_POLYGON` = `386`
+- `public static final int SET_SELECTION_NAME` = `387`
+- `public static final int DRAW_RECT` = `388`
+- `public static final int DRAW_OVAL` = `389`
+- `public static final int FILL_OVAL` = `390`
+- `public static final int SET_OPTION` = `391`
+- `public static final int SHOW_TEXT` = `392`
+- `public static final int SET_SELECTION_LOC` = `393`
+- `public static final int GET_DIMENSIONS` = `394`
+- `public static final int WAIT_FOR_USER` = `395`
+- `public static final int MAKE_POINT` = `396`
+- `public static final int MAKE_TEXT` = `397`
+- `public static final int MAKE_ELLIPSE` = `398`
+- `public static final int GET_DISPLAYED_AREA` = `399`
+- `public static final int TO_SCALED` = `400`
+- `public static final int TO_UNSCALED` = `401`
+- `public static final int MAKE_ARROW` = `402`
+- `public static final int MAKE_ROTATED_RECT` = `403`
+- `public static final String[] functions`
+- `public static final int[] functionIDs`
+- `public static final int GET_PIXEL` = `1000`
+- `public static final int ABS` = `1001`
+- `public static final int COS` = `1002`
+- `public static final int EXP` = `1003`
+- `public static final int FLOOR` = `1004`
+- `public static final int LOG` = `1005`
+- `public static final int MAX_OF` = `1006`
+- `public static final int MIN_OF` = `1007`
+- `public static final int POW` = `1008`
+- `public static final int ROUND` = `1009`
+- `public static final int SIN` = `1010`
+- `public static final int SQRT` = `1011`
+- `public static final int TAN` = `1012`
+- `public static final int GET_TIME` = `1013`
+- `public static final int GET_WIDTH` = `1014`
+- `public static final int GET_HEIGHT` = `1015`
+- `public static final int RANDOM` = `1016`
+- `public static final int GET_RESULT` = `1017`
+- `public static final int GET_COUNT` = `1018`
+- `public static final int GET_NUMBER` = `1019`
+- `public static final int NIMAGES` = `1020`
+- `public static final int NSLICES` = `1021`
+- `public static final int LENGTH_OF` = `1022`
+- `public static final int NRESULTS` = `1023`
+- `public static final int GET_ID` = `1024`
+- `public static final int BIT_DEPTH` = `1025`
+- `public static final int SELECTION_TYPE` = `1026`
+- `public static final int ATAN` = `1027`
+- `public static final int IS_OPEN` = `1028`
+- `public static final int IS_ACTIVE` = `1029`
+- `public static final int INDEX_OF` = `1030`
+- `public static final int LAST_INDEX_OF` = `1031`
+- `public static final int CHAR_CODE_AT` = `1032`
+- `public static final int GET_BOOLEAN` = `1033`
+- `public static final int STARTS_WITH` = `1034`
+- `public static final int ENDS_WITH` = `1035`
+- `public static final int ATAN2` = `1036`
+- `public static final int IS_NAN` = `1037`
+- `public static final int GET_ZOOM` = `1038`
+- `public static final int PARSE_INT` = `1039`
+- `public static final int PARSE_FLOAT` = `1040`
+- `public static final int IS_KEY_DOWN` = `1041`
+- `public static final int GET_SLICE_NUMBER` = `1042`
+- `public static final int SCREEN_WIDTH` = `1043`
+- `public static final int SCREEN_HEIGHT` = `1044`
+- `public static final int CALIBRATE` = `1045`
+- `public static final int ASIN` = `1046`
+- `public static final int ACOS` = `1047`
+- `public static final int ROI_MANAGER` = `1048`
+- `public static final int TOOL_ID` = `1049`
+- `public static final int IS` = `1050`
+- `public static final int GET_VALUE` = `1051`
+- `public static final int STACK` = `1052`
+- `public static final int MATCHES` = `1053`
+- `public static final int GET_STRING_WIDTH` = `1054`
+- `public static final int FIT` = `1055`
+- `public static final int OVERLAY` = `1056`
+- `public static final int SELECTION_CONTAINS` = `1057`
+- `public static final int PLOT` = `1058`
+- `public static final int MATH` = `1059`
+- `public static final String[] numericFunctions`
+- `public static final int[] numericFunctionIDs`
+- `public static final int D2S` = `2000`
+- `public static final int TO_HEX` = `2001`
+- `public static final int TO_BINARY` = `2002`
+- `public static final int GET_TITLE` = `2003`
+- `public static final int GET_STRING` = `2004`
+- `public static final int SUBSTRING` = `2005`
+- `public static final int FROM_CHAR_CODE` = `2006`
+- `public static final int GET_INFO` = `2007`
+- `public static final int GET_DIRECTORY` = `2008`
+- `public static final int GET_ARGUMENT` = `2009`
+- `public static final int GET_IMAGE_INFO` = `2010`
+- `public static final int TO_LOWER_CASE` = `2011`
+- `public static final int TO_UPPER_CASE` = `2012`
+- `public static final int RUN_MACRO` = `2013`
+- `public static final int EVAL` = `2014`
+- `public static final int TO_STRING` = `2015`
+- `public static final int REPLACE` = `2016`
+- `public static final int DIALOG` = `2017`
+- `public static final int GET_METADATA` = `2018`
+- `public static final int FILE` = `2019`
+- `public static final int SELECTION_NAME` = `2020`
+- `public static final int GET_VERSION` = `2021`
+- `public static final int GET_RESULT_LABEL` = `2022`
+- `public static final int CALL` = `2023`
+- `public static final int STRING` = `2024`
+- `public static final int EXT` = `2025`
+- `public static final int EXEC` = `2026`
+- `public static final int LIST` = `2027`
+- `public static final int DEBUG` = `2028`
+- `public static final int IJ_CALL` = `2029`
+- `public static final int GET_RESULT_STRING` = `2030`
+- `public static final int GET_DIR` = `2031`
+- `public static final int TRIM` = `2032`
+- `public static final String[] stringFunctions`
+- `public static final int[] stringFunctionIDs`
+- `public static final int GET_PROFILE` = `3000`
+- `public static final int NEW_ARRAY` = `3001`
+- `public static final int SPLIT` = `3002`
+- `public static final int GET_FILE_LIST` = `3003`
+- `public static final int GET_FONT_LIST` = `3004`
+- `public static final int NEW_MENU` = `3005`
+- `public static final int GET_LIST` = `3006`
+- `public static final int ARRAY_FUNC` = `3007`
+- `public static final String[] arrayFunctions`
+- `public static final int[] arrayFunctionIDs`
+- `public static final int TABLE` = `4000`
+- `public static final int ROI` = `4001`
+- `public static final int ROI_MANAGER2` = `4002`
+- `public static final int PROPERTY` = `4003`
+- `public static final int IMAGE` = `4004`
+- `public static final int COLOR` = `4005`
+- `public static final String[] variableFunctions`
+- `public static final int[] variableFunctionIDs`
+
+**Methods:**
+- `package static static {}`
+
+## `MacroException`
+- **Declaration**: `class ij.macro.MacroException` extends `RuntimeException`
+- **Meta**: Java classfile v52.0 | Source: `MacroException.java` | Fields: 1 | Methods: 2
+
+**Fields:**
+- `private int type`
+
+**Methods:**
+- `package MacroException(int)`
+- `package int getType()`
+
+## `MacroExtension`
+- **Declaration**: `public interface ij.macro.MacroExtension`
+- **Meta**: Java classfile v52.0 | Source: `MacroExtension.java` | Fields: 5 | Methods: 2
+
+**Fields:**
+- `public static final int ARG_STRING` = `1`
+- `public static final int ARG_NUMBER` = `2`
+- `public static final int ARG_ARRAY` = `4`
+- `public static final int ARG_OUTPUT` = `16`
+- `public static final int ARG_OPTIONAL` = `32`
+
+**Methods:**
+- `public abstract String handleExtension(String, Object[])`
+- `public abstract ij.macro.ExtensionDescriptor[] getExtensionFunctions()`
+
+## `MacroRunner`
+- **Declaration**: `public class ij.macro.MacroRunner` implements `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `MacroRunner.java` | Fields: 7 | Methods: 13
+- **Key Strings**: `Macro$`, `_Macro$`, `Popup Menu`, `Macro canceled`
+
+**Fields:**
+- `private String macro`
+- `private ij.macro.Program pgm`
+- `private int address`
+- `private String name`
+- `private Thread thread`
+- `private String argument`
+- `private ij.plugin.frame.Editor editor`
+
+**Methods:**
+- `public MacroRunner()`
+- `public MacroRunner(String)`
+- `public MacroRunner(String, String)`
+- `public MacroRunner(java.io.File)`
+- `public MacroRunner(ij.macro.Program, int, String)`
+- `public MacroRunner(ij.macro.Program, int, String, String)`
+- `public void run(String)`
+- `public MacroRunner(ij.macro.Program, int, String, ij.plugin.frame.Editor)`
+- `public void runShortcut(ij.macro.Program, int, String)`
+- `public void run(ij.macro.Program, int, String)`
+- `public Thread getThread()`
+- `public void setEditor(ij.plugin.frame.Editor)`
+- `public void run()`
+
+## `Program`
+- **Declaration**: `public class ij.macro.Program` implements `ij.macro.MacroConstants`
+- **Meta**: Java classfile v52.0 | Source: `Program.java` | Fields: 16 | Methods: 25
+- **Key Strings**: `Symbol table:`, `enlargeSymbolTable:`, `Symbol Table`, `Tokenized Program`, `EOF`, `++`, `--`, `+=`, `-=`, `*=`
+
+**Fields:**
+- `private int maxSymbols`
+- `private int maxProgramSize`
+- `private int pc`
+- `package int stLoc`
+- `package int symTabLoc`
+- `package ij.macro.Symbol[] table`
+- `package static ij.macro.Symbol[] systemTable`
+- `package int[] code`
+- `package int[] lineNumbers`
+- `package ij.macro.Variable[] globals`
+- `package boolean hasVars`
+- `package boolean hasFunctions`
+- `package int macroCount`
+- `package java.util.Hashtable menus`
+- `package boolean queueCommands`
+- `package java.util.Hashtable extensionRegistry`
+
+**Methods:**
+- `public Program()`
+- `public int[] getCode()`
+- `public ij.macro.Symbol[] getSymbolTable()`
+- `package void addKeywords()`
+- `package void addFunctions()`
+- `package void addNumericFunctions()`
+- `package void addStringFunctions()`
+- `package void addArrayFunctions()`
+- `package void addVariableFunctions()`
+- `package void addSymbol(ij.macro.Symbol)`
+- `package void enlargeSymbolTable()`
+- `package void addToken(int, int)`
+- `package ij.macro.Symbol lookupWord(String)`
+- `package void saveGlobals(ij.macro.Interpreter)`
+- `public void dumpSymbolTable()`
+- `public void dumpProgram()`
+- `public ij.macro.Variable[] getGlobals()`
+- `public boolean hasVars()`
+- `public int macroCount()`
+- `public String decodeToken(int)`
+- `package String decodeToken(int, int)`
+- `public java.util.Hashtable getMenus()`
+- `public boolean hasWord(String)`
+- `public int getSize()`
+- `public String toString()`
+
+## `ReturnException`
+- **Declaration**: `class ij.macro.ReturnException` extends `RuntimeException`
+- **Meta**: Java classfile v52.0 | Source: `ReturnException.java` | Fields: 4 | Methods: 1
+
+**Fields:**
+- `package double value`
+- `package String str`
+- `package ij.macro.Variable[] array`
+- `package int arraySize`
+
+**Methods:**
+- `package ReturnException()`
+
+## `StartupRunner`
+- **Declaration**: `public class ij.macro.StartupRunner` implements `Runnable`
+- **Meta**: Java classfile v52.0 | Source: `StartupRunner.java` | Fields: 0 | Methods: 3
+- **Key Strings**: `StartupRunner:`, `StartupRunner`, `setForegroundColor`
+
+**Methods:**
+- `public StartupRunner()`
+- `public void run(boolean)`
+- `public void run()`
+
+## `Symbol`
+- **Declaration**: `public class ij.macro.Symbol` implements `ij.macro.MacroConstants`
+- **Meta**: Java classfile v52.0 | Source: `Symbol.java` | Fields: 3 | Methods: 4
+
+**Fields:**
+- `public int type`
+- `public double value`
+- `public String str`
+
+**Methods:**
+- `package Symbol(int, String)`
+- `package Symbol(double)`
+- `package int getFunctionType()`
+- `public String toString()`
+
+## `Tokenizer`
+- **Declaration**: `public class ij.macro.Tokenizer` implements `ij.macro.MacroConstants`
+- **Meta**: Java classfile v52.0 | Source: `Tokenizer.java` | Fields: 6 | Methods: 8
+- **Key Strings**: `/*`, `*/`, `EOF`, `.0`
+
+**Fields:**
+- `private java.io.StreamTokenizer st`
+- `private int token`
+- `private String tokenString`
+- `private double tokenValue`
+- `private ij.macro.Program pgm`
+- `private int lineNumber`
+
+**Methods:**
+- `public Tokenizer()`
+- `public ij.macro.Program tokenize(String)`
+- `package final void getToken()`
+- `package final void addToken()`
+- `package double getHexConstant()`
+- `package boolean tryScientificNotation()`
+- `package void addUserFunctions()`
+- `private String addSpacesToEmptyLines(String)`
+
+## `Variable`
+- **Declaration**: `public class ij.macro.Variable` implements `ij.macro.MacroConstants`, `Cloneable`
+- **Meta**: Java classfile v52.0 | Source: `Variable.java` | Fields: 8 | Methods: 21
+- **Key Strings**: `array[`, `...`
+
+**Fields:**
+- `package static final int VALUE` = `0`
+- `package static final int ARRAY` = `1`
+- `package static final int STRING` = `2`
+- `package int symTabIndex`
+- `private double value`
+- `private String str`
+- `private ij.macro.Variable[] array`
+- `private int arraySize`
+
+**Methods:**
+- `public Variable()`
+- `public Variable(double)`
+- `public Variable(String)`
+- `public Variable(ij.macro.Variable[])`
+- `package Variable(int, double, String)`
+- `package Variable(int, double, String, ij.macro.Variable[])`
+- `package Variable(byte[])`
+- `package Variable(int[])`
+- `package Variable(double[])`
+- `public double getValue()`
+- `package double convertToDouble()`
+- `package void setValue(double)`
+- `public String getString()`
+- `package void setString(String)`
+- `package ij.macro.Variable[] getArray()`
+- `package void setArray(ij.macro.Variable[])`
+- `package void setArraySize(int)`
+- `package int getArraySize()`
+- `package int getType()`
+- `public String toString()`
+- `public synchronized Object clone()`

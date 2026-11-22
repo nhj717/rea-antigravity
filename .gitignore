@@ -1,0 +1,12 @@
+# Reconstructed projects
+reconstructed/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# OS / editor artifacts
+.DS_Store
+*.swp
+*~
