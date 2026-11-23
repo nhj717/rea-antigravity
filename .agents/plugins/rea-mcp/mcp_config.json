@@ -8,7 +8,9 @@
         "mcp"
       ],
       "env": {
-        "PATH": "/home/jitm/.local/node-v24/bin:/usr/local/bin:/usr/bin:/bin"
+        "PATH": "/home/jitm/.local/jdk-25/bin:/home/jitm/.local/node-v24/bin:/usr/local/bin:/usr/bin:/bin",
+        "JAVA_HOME": "/home/jitm/.local/jdk-25",
+        "GHIDRA_INSTALL_DIR": "/home/jitm/.local/ghidra_12.2_PUBLIC"
       }
     }
   }
