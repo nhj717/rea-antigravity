@@ -1,0 +1,17 @@
+[package]
+name = "hwpx-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "야채한글 (Yachae Hangul) — Native Rust KS X 6101 (.hwpx) Word Processor"
+
+[[bin]]
+name = "yachae-hangul"
+path = "src/main.rs"
+
+[dependencies]
+hwpx-core = { path = "../hwpx-core" }
+eframe.workspace = true
+rfd.workspace = true
+chrono.workspace = true
+image.workspace = true

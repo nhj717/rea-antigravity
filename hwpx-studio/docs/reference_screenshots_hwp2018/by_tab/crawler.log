@@ -1,0 +1,216 @@
+﻿**********************
+Windows PowerShell 기록 시작
+시작 시간: 20261123223629
+사용자 이름: 1KG-SUPAKOMPUTA\nhj717
+RunAs 사용자: 1KG-SUPAKOMPUTA\nhj717
+구성 이름: 
+Machine: 1KG-SUPAKOMPUTA (Microsoft Windows NT 10.0.26300.0)
+호스트 응용 프로그램: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -STA -NoProfile -ExecutionPolicy Bypass -File c:\Users\nhj717\Documents\antigravity_project\rea\hwpx-studio\scripts\capture_hwp2018_all_tools.ps1
+프로세스 ID: 9108
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Launching 한글 2018 maximized with sample.hwpx...
+Please keep hands off mouse/keyboard until finished (~90-120 seconds).
+Maximized RECT: (-11, -11)..(2571, 1539)
+Detected top tabs (10): 검토, 도구, 도형, 보기, 보안, 서식, 입력, 쪽, 파일, 편집
+CRAWLING TAB: 파일 -> 01_파일
+
+==========================================
+CRAWLING TAB: 편집 -> 02_편집
+==========================================
+  Found 18 enabled ribbon controls.
+  [01/18] 붙이기 (ControlType.MenuItem) at (206,143)
+  [02/18] 모양 복사 (ControlType.Button) at (268,143)
+  [03/18] 글자 모양 (ControlType.Button) at (344,143)
+  [04/18] 문단 모양 (ControlType.Button) at (398,143)
+  [05/18] 스타일 (ControlType.MenuItem) at (460,143)
+  [06/18] 세로 (ControlType.Button) at (543,143)
+  [07/18] 가로 (ControlType.Button) at (597,143)
+  [08/18] 쪽 여백 (ControlType.MenuItem) at (656,143)
+  [09/18] 바탕쪽 (ControlType.Button) at (724,143)
+  [10/18] 단 (ControlType.MenuItem) at (785,143)
+  [11/18] 도형 (ControlType.MenuItem) at (861,143)
+  [12/18] 그림 (ControlType.MenuItem) at (915,143)
+  [13/18] 표 (ControlType.MenuItem) at (969,143)
+  [14/18] 차트 (ControlType.MenuItem) at (1023,143)
+  [15/18] 개체 선택 (ControlType.MenuItem) at (1104,143)
+  [16/18] 개체 보호 (ControlType.MenuItem) at (1170,143)
+  [17/18] 찾기 (ControlType.MenuItem) at (1251,143)
+  [18/18] 글자 바꾸기 (ControlType.MenuItem) at (1319,143)
+
+==========================================
+CRAWLING TAB: 보기 -> 03_보기
+==========================================
+  Found 20 enabled ribbon controls.
+  [01/20] 쪽 윤곽 (ControlType.Button) at (59,143)
+  [02/20] 컬러 (ControlType.Button) at (135,143)
+  [03/20] 회색조 (ControlType.Button) at (196,143)
+  [04/20] 문단 부호 (ControlType.CheckBox) at (314,106)
+  [05/20] 조판 부호 (ControlType.CheckBox) at (314,142)
+  [06/20] 교정 부호 (ControlType.CheckBox) at (314,178)
+  [07/20] 그림 (ControlType.CheckBox) at (424,106)
+  [08/20] 메모 (ControlType.CheckBox) at (424,178)
+  [09/20] 투명 선 (ControlType.CheckBox) at (435,142)
+  [10/20] 상황 선 (ControlType.CheckBox) at (567,106)
+  [11/20] 문서 탭 (ControlType.CheckBox) at (567,142)
+  [12/20] 격자 (ControlType.MenuItem) at (653,143)
+  [13/20] 개체 이동 안내선 (ControlType.MenuItem) at (726,143)
+  [14/20] 한자 발음 표시 (ControlType.MenuItem) at (845,143)
+  [15/20] 작업 창 (ControlType.MenuItem) at (946,143)
+  [16/20] 축소 (ControlType.Button) at (1265,143)
+  [17/20] 확대 (ControlType.Button) at (1319,143)
+  [18/20] 100% (ControlType.Button) at (1400,143)
+  [19/20] 쪽 맞춤 (ControlType.Button) at (1486,107)
+  [20/20] 폭 맞춤 (ControlType.Button) at (1486,143)
+
+==========================================
+CRAWLING TAB: 입력 -> 04_입력
+==========================================
+  Found 18 enabled ribbon controls.
+  [01/18] 그림 (ControlType.MenuItem) at (271,143)
+  [02/18] 표 (ControlType.MenuItem) at (325,143)
+  [03/18] 차트 (ControlType.MenuItem) at (379,143)
+  [04/18] 글맵시 (ControlType.MenuItem) at (440,143)
+  [05/18] 수식 (ControlType.MenuItem) at (502,143)
+  [06/18] OLE 개체 (ControlType.Button) at (556,143)
+  [07/18] 양식 개체 (ControlType.MenuItem) at (638,143)
+  [08/18] 누름틀 (ControlType.Button) at (704,143)
+  [09/18] 각주 (ControlType.Button) at (788,143)
+  [10/18] 미주 (ControlType.Button) at (842,143)
+  [11/18] 메모 (ControlType.Button) at (896,143)
+  [12/18] 교정 부호 (ControlType.MenuItem) at (956,143)
+  [13/18] 책갈피 (ControlType.Button) at (1044,143)
+  [14/18] 상호 참조 (ControlType.Button) at (1106,143)
+  [15/18] 하이퍼링크 (ControlType.Button) at (1204,143)
+  [16/18] 문자표 (ControlType.MenuItem) at (1348,143)
+  [17/18] 한자 입력 (ControlType.MenuItem) at (1456,143)
+  [18/18] 입력 도우미 (ControlType.MenuItem) at (1464,107)
+
+==========================================
+CRAWLING TAB: 서식 -> 05_서식
+==========================================
+  Found 13 enabled ribbon controls.
+  [01/13] 그림 (ControlType.MenuItem) at (271,143)
+  [02/13] 표 (ControlType.MenuItem) at (325,143)
+  [03/13] 차트 (ControlType.MenuItem) at (379,143)
+  [04/13] 글맵시 (ControlType.MenuItem) at (440,143)
+  [05/13] 수식 (ControlType.MenuItem) at (502,143)
+  [06/13] OLE 개체 (ControlType.Button) at (556,143)
+  [07/13] 양식 개체 (ControlType.MenuItem) at (638,143)
+  [08/13] 누름틀 (ControlType.Button) at (704,143)
+  [09/13] 책갈피 (ControlType.Button) at (1044,143)
+  [10/13] 하이퍼링크 (ControlType.Button) at (1204,143)
+  [11/13] 문자표 (ControlType.MenuItem) at (1348,143)
+  [12/13] 한자 입력 (ControlType.MenuItem) at (1456,143)
+  [13/13] 입력 도우미 (ControlType.MenuItem) at (1464,107)
+
+==========================================
+CRAWLING TAB: 쪽 -> 06_쪽
+==========================================
+  Found 26 enabled ribbon controls.
+  [01/26] 스타일 추가하기 (ControlType.Button) at (677,116)
+  [02/26] 스타일마당 (ControlType.Button) at (677,170)
+  [03/26] 글자 모양 (ControlType.Button) at (744,143)
+  [04/26] 진하게 (ControlType.Button) at (809,170)
+  [05/26] 기울임 (ControlType.Button) at (845,170)
+  [06/26] 밑줄 (ControlType.MenuItem) at (892,170)
+  [07/26] 취소선 (ControlType.MenuItem) at (948,170)
+  [08/26] 글자 테두리 (ControlType.MenuItem) at (1006,170)
+  [09/26] 형광펜 (ControlType.MenuItem) at (1062,170)
+  [10/26] 글자 색 (ControlType.MenuItem) at (1120,170)
+  [11/26] 글자 자간 좁게 (ControlType.Button) at (1174,170)
+  [12/26] 글자 자간 넓게 (ControlType.Button) at (1210,170)
+  [13/26] 문단 모양 (ControlType.Button) at (1332,143)
+  [14/26] 문단 정렬 (ControlType.MenuItem) at (1412,143)
+  [15/26] 왼쪽 여백 줄이기 (ControlType.Button) at (1462,116)
+  [16/26] 첫 줄 들여쓰기 (ControlType.Button) at (1462,170)
+  [17/26] 왼쪽 여백 늘리기 (ControlType.Button) at (1498,116)
+  [18/26] 첫 줄 내어쓰기 (ControlType.Button) at (1498,170)
+  [19/26] 문단 첫 글자 장식 (ControlType.Button) at (1534,116)
+  [20/26] 개요 (ControlType.MenuItem) at (1601,143)
+  [21/26] 글머리표 (ControlType.MenuItem) at (1656,116)
+  [22/26] 문단 번호 (ControlType.MenuItem) at (1656,170)
+  [23/26] 문단 번호 새 번호로 시작 (ControlType.Button) at (1703,170)
+  [24/26] 그림 글머리표 (ControlType.MenuItem) at (1714,116)
+  [25/26] 한 수준 증가 (ControlType.Button) at (1780,116)
+  [26/26] 한 수준 감소 (ControlType.Button) at (1780,170)
+
+==========================================
+CRAWLING TAB: 보안 -> 07_보안
+==========================================
+  Found 4 enabled ribbon controls.
+  [01/04] 편집 용지 (ControlType.Button) at (59,143)
+  [02/04] 글자 방향 (ControlType.MenuItem) at (314,143)
+  [03/04] 라벨 (ControlType.MenuItem) at (1585,143)
+  [04/04] 원고지 (ControlType.Button) at (1646,143)
+
+==========================================
+CRAWLING TAB: 검토 -> 08_검토
+==========================================
+  Found 4 enabled ribbon controls.
+  [01/04] 문서 암호 설정 (ControlType.Button) at (78,143)
+  [02/04] 배포용 문서로 저장 (ControlType.Button) at (634,143)
+  [03/04] 개인 정보 찾아서 보호 (ControlType.Button) at (1184,143)
+  [04/04] 문서 보안 설정 (ControlType.Button) at (1490,143)
+
+==========================================
+CRAWLING TAB: 도구 -> 09_도구
+==========================================
+  Found 14 enabled ribbon controls.
+  [01/14] 문서 이력 관리 (ControlType.Button) at (164,143)
+  [02/14] 문서 비교 (ControlType.Button) at (237,143)
+  [03/14] 변경 내용 추적 (ControlType.MenuItem) at (338,143)
+  [04/14] 안내문에 표시 (ControlType.Button) at (433,143)
+  [05/14] 변경 내용 보기 (ControlType.MenuItem) at (528,143)
+  [06/14] 원본 (ControlType.Button) at (629,143)
+  [07/14] 원본 및 변경 내용 (ControlType.Button) at (702,143)
+  [08/14] 최종본 및 변경 내용 (ControlType.Button) at (792,143)
+  [09/14] 최종본 (ControlType.Button) at (872,143)
+  [10/14] 적용 (ControlType.MenuItem) at (956,143)
+  [11/14] 적용 안 함 (ControlType.MenuItem) at (1018,143)
+  [12/14] 이전 (ControlType.Button) at (1071,107)
+  [13/14] 다음 (ControlType.Button) at (1071,143)
+  [14/14] 메모 (ControlType.MenuItem) at (1192,143)
+
+Activating contextual Table tabs (clicking inside table)...
+
+==========================================
+CRAWLING TAB: 표 레이아웃 -> 10_표_레이아웃
+==========================================
+  Found 20 enabled ribbon controls.
+  [01/20] 투명 선 (ControlType.Button) at (59,143)
+  [02/20] 줄/칸 추가하기 (ControlType.Button) at (151,143)
+  [03/20] 왼쪽에 칸 추가하기 (ControlType.Button) at (212,143)
+  [04/20] 위에 줄 추가하기 (ControlType.Button) at (248,107)
+  [05/20] 아래에 줄 추가하기 (ControlType.Button) at (248,179)
+  [06/20] 오른쪽에 칸 추가하기 (ControlType.Button) at (284,143)
+  [07/20] 칸 지우기 (ControlType.Button) at (320,108)
+  [08/20] 줄 지우기 (ControlType.Button) at (320,146)
+  [09/20] 셀 나누기 (ControlType.Button) at (414,143)
+  [10/20] 글자 방향 (ControlType.MenuItem) at (486,143)
+  [11/20] 내용 정렬 (ControlType.MenuItem) at (552,143)
+  [12/20] 표 여백 (ControlType.MenuItem) at (638,143)
+  [13/20] 표 뒤집기 (ControlType.Button) at (706,143)
+  [14/20] 표 나누기 (ControlType.Button) at (758,107)
+  [15/20] 표 붙이기 (ControlType.Button) at (758,143)
+  [16/20] 채우기 (ControlType.MenuItem) at (826,107)
+  [17/20] 계산식 (ControlType.MenuItem) at (826,143)
+  [18/20] 표를 문자열로 (ControlType.Button) at (977,143)
+  [19/20] 배치 (ControlType.MenuItem) at (1155,143)
+  [20/20] 캡션 (ControlType.MenuItem) at (1231,143)
+
+========================================================
+ALL DONE! Captured 155 total PNGs across all tabs!
+Saved under: c:\Users\nhj717\Documents\antigravity_project\rea\hwpx-studio\docs\reference_screenshots_hwp2018\by_tab
+========================================================
+**********************
+Windows PowerShell 기록 끝
+종료 시간: 20261123224236
+**********************

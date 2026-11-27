@@ -1,0 +1,15 @@
+﻿TAB: 도구 | Controls: 14
+01 | 문서 이력 관리 | ControlType.Button | 01_문서_이력_관리.png
+02 | 문서 비교 | ControlType.Button | 02_문서_비교.png
+03 | 변경 내용 추적 | ControlType.MenuItem | 03_변경_내용_추적.png
+04 | 안내문에 표시 | ControlType.Button | 04_안내문에_표시.png
+05 | 변경 내용 보기 | ControlType.MenuItem | 05_변경_내용_보기.png
+06 | 원본 | ControlType.Button | 06_원본.png
+07 | 원본 및 변경 내용 | ControlType.Button | 07_원본_및_변경_내용.png
+08 | 최종본 및 변경 내용 | ControlType.Button | 08_최종본_및_변경_내용.png
+09 | 최종본 | ControlType.Button | 09_최종본.png
+10 | 적용 | ControlType.MenuItem | 10_적용.png
+11 | 적용 안 함 | ControlType.MenuItem | 11_적용_안_함.png
+12 | 이전 | ControlType.Button | 12_이전.png
+13 | 다음 | ControlType.Button | 13_다음.png
+14 | 메모 | ControlType.MenuItem | 14_메모.png

@@ -1,0 +1,19 @@
+﻿TAB: 편집 | Controls: 18
+01 | 붙이기 | ControlType.MenuItem | 01_붙이기.png
+02 | 모양 복사 | ControlType.Button | 02_모양_복사.png
+03 | 글자 모양 | ControlType.Button | 03_글자_모양.png
+04 | 문단 모양 | ControlType.Button | 04_문단_모양.png
+05 | 스타일 | ControlType.MenuItem | 05_스타일.png
+06 | 세로 | ControlType.Button | 06_세로.png
+07 | 가로 | ControlType.Button | 07_가로.png
+08 | 쪽 여백 | ControlType.MenuItem | 08_쪽_여백.png
+09 | 바탕쪽 | ControlType.Button | 09_바탕쪽.png
+10 | 단 | ControlType.MenuItem | 10_단.png
+11 | 도형 | ControlType.MenuItem | 11_도형.png
+12 | 그림 | ControlType.MenuItem | 12_그림.png
+13 | 표 | ControlType.MenuItem | 13_표.png
+14 | 차트 | ControlType.MenuItem | 14_차트.png
+15 | 개체 선택 | ControlType.MenuItem | 15_개체_선택.png
+16 | 개체 보호 | ControlType.MenuItem | 16_개체_보호.png
+17 | 찾기 | ControlType.MenuItem | 17_찾기.png
+18 | 글자 바꾸기 | ControlType.MenuItem | 18_글자_바꾸기.png

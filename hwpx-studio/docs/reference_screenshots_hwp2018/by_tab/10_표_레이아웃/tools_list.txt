@@ -1,0 +1,21 @@
+﻿TAB: 표 레이아웃 | Controls: 20
+01 | 투명 선 | ControlType.Button | 01_투명_선.png
+02 | 줄/칸 추가하기 | ControlType.Button | 02_줄_칸_추가하기.png
+03 | 왼쪽에 칸 추가하기 | ControlType.Button | 03_왼쪽에_칸_추가하기.png
+04 | 위에 줄 추가하기 | ControlType.Button | 04_위에_줄_추가하기.png
+05 | 아래에 줄 추가하기 | ControlType.Button | 05_아래에_줄_추가하기.png
+06 | 오른쪽에 칸 추가하기 | ControlType.Button | 06_오른쪽에_칸_추가하기.png
+07 | 칸 지우기 | ControlType.Button | 07_칸_지우기.png
+08 | 줄 지우기 | ControlType.Button | 08_줄_지우기.png
+09 | 셀 나누기 | ControlType.Button | 09_셀_나누기.png
+10 | 글자 방향 | ControlType.MenuItem | 10_글자_방향.png
+11 | 내용 정렬 | ControlType.MenuItem | 11_내용_정렬.png
+12 | 표 여백 | ControlType.MenuItem | 12_표_여백.png
+13 | 표 뒤집기 | ControlType.Button | 13_표_뒤집기.png
+14 | 표 나누기 | ControlType.Button | 14_표_나누기.png
+15 | 표 붙이기 | ControlType.Button | 15_표_붙이기.png
+16 | 채우기 | ControlType.MenuItem | 16_채우기.png
+17 | 계산식 | ControlType.MenuItem | 17_계산식.png
+18 | 표를 문자열로 | ControlType.Button | 18_표를_문자열로.png
+19 | 배치 | ControlType.MenuItem | 19_배치.png
+20 | 캡션 | ControlType.MenuItem | 20_캡션.png

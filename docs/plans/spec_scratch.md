@@ -1,21 +1,19 @@
-# ImageJ 1.54g Reconstruction — Spec Scratchpad
-Task-ID: 2026-11-21-imagej-rust-reconstruction
+# Spec Scratch — hwpx-studio Phase 3 Editing, Table & Layout
+Task-ID: 2026-11-25-hwpx-studio-phase3-editing-layout
 
-## Core Contracts & Hypotheses
-- **Zero-Crate Pure Rust**: `reconstructed/imagej/Cargo.toml` (`edition = "2021"`, zero `[dependencies]`, `rustc 1.100.0`).
-- **Modular Cap**: Every `.rs` file strictly `<= 350` lines; split subsystems into clean submodules.
-- **Linux GUI via `dlopen` FFI**: Dynamically load `libgtk-3.so.0`, `libgdk-3.so.0`, `libglib-2.0.so.0`, `libgobject-2.0.so.0`, `libcairo.so.2`, `libpango-1.0.so.0`, `libpangocairo-1.0.so.0`; optional `libz.so.1` / `libjpeg.so.8`.
-- **12-Package Mapping**: `ij`, `ij.process`, `ij.io`, `ij.gui`, `ij.measure`, `ij.macro`, `ij.plugin`, `ij.plugin.filter`, `ij.plugin.frame`, `ij.plugin.tool`, `ij.text`, `ij.util` -> `src/{core,io,roi,measure,process,macro_lang,commands,gui}/` + `cli.rs` + `main.rs`.
-- **CLI Parity**: Support both `/usr/bin/imagej` flags (`-h/-o/-p/-x/-i/-b/-m/-e/-r`) and `ij.ImageJ.main` flags (`-ijpath/-port/-macro/-batch/-batchnoexit/-eval/-run/-debug/-noextend`).
+## Subsystem Hypotheses & Data Structures
+- **Rich Text & ParaShape (`hwpx-core/src/model.rs`)**: Range slicing (`extract_runs_range`, `delete_char_range`, `insert_runs_at`, `insert_plain_at`) preserves inline `Run` styles across clipboard cut/copy/paste; `ParaShape` snapshots all paragraph layout fields for real `Alt+C` `모양 복사`.
+- **2D Table Ops & Cell Styling (`model.rs`, `writer.rs`, `reader.rs`)**: `TableCell` adds `bg_color`/`border_color`; `Table` gains active-cell row/col insert/delete, `merge_rect` (`R×C` incl. vertical `row_span`), `merge_down`, and 2D `split_cell`. Dynamic `hh:borderFill` IDs (`>= 7`) persist per-cell colors via `#BBGGRR` `COLORREF` round-trip.
+- **Native Clipboard (`hwpx-app/src/clipboard.rs` <= 150L)**: Zero-crate Win32 `CF_UNICODETEXT` FFI (`user32`/`kernel32` with RAII `GlobalLock`/`CloseClipboard` guards) + `RichClipboard` storing `(plain_text, Vec<Run>)`.
+- **Flow Pagination & Multi-Column (`hwpx-app/src/pagination.rs` <= 350L)**: Two-pass layout using `DocumentTab::block_heights` (`HashMap<usize, f32>`) + deterministic fallback estimates flows blocks across `1..=3` `NEWSPAPER` columns and pages while honoring `Block::PageBreak`.
+- **2D Table Canvas (`hwpx-app/src/table_view.rs` <= 350L)**: Computes `(row_y, row_h, col_x, col_w)` grid so `row_span`/`col_span` cells occupy exact spanning `Rect`s with per-cell fills/borders, `Shift+Click`/`F5` multi-cell selection, `Tab` nav, and column drag.
 
-## Key Constants & Formats
-- **TIFF**: `II`/`MM` + `42`; ImageJ `ImageDescription` + `IJIJ` metadata (`info/labl/rang/luts/plot/roi /over/prop`).
-- **ROI**: `Iout` + 64B header + `i16` coords + 64B `HEADER2`; types `0..10`, subtypes `1..5`, flags `0x1..0x2000`.
-- **LUT**: 768B binary + text + 15 built-ins (`fire`/`ice` 32-pt tables, `spectrum`, `3-3-2 RGB`, primaries).
-- **Thresholds & CurveFit**: 17 `AutoThresholder` methods; 25 `CurveFitter` models + Nelder-Mead `Minimizer`.
-- **Macro**: 255 `MacroConstants` IDs, 15 keywords, 210 built-in funcs, 17 namespaces (687 signatures), `run(cmd, opts)`.
-- **GUI**: Main `609x78` (27px menu w/ 8 menus, 31px toolbar w/ 20 slots + red arrows, 20px status + 120x20 progress, `#EDEDED`); Image `W+10 x H+21` (16px header, 5px insets).
+## Key Anchor Findings
+- `model.rs:1001,1448`: `Paragraph` & `Table` currently only support `merge_right`, col-only `split_cell`, and `remove_last_{row,col}`.
+- `writer.rs:67,513,1089`: `StyleRegistry::extra_border_fills` (starting `id="7"`) already exists for boxes and can intern table cell `(border_rgb, fill_rgb)`.
+- `canvas.rs:217,349`: Currently splits only on `Block::PageBreak` (`split_blocks_into_pages`) and renders `"[다단: N단 설정됨]"` placeholder.
+- `state.rs:193`: `YachaeApp` currently only has `clipboard_block: Option<Block>` and `copied_style: Option<CharStyle>`.
 
-## Verification Strategy
-- `tests/oracle_diff.py` + cached `tests/ref_oracle_cache.json` (`--fast`, `--cat`, `--deep`).
-- `.agents/scripts/visual_diff.py` headless `xvfb-run` + `xwd` parity on `main` & `with_image` windows.
+## Open Questions
+- Ensure `delete_row_at` / `delete_col_at` split or shrink crossing spans cleanly without leaving orphaned `hidden == true` cells.
+- Handle `egui::ScrollArea` viewport stability when `block_heights` converges between frame 1 estimates and frame 2 measurements.

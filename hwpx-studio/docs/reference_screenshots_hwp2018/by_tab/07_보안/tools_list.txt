@@ -1,0 +1,5 @@
+﻿TAB: 검토 | Controls: 4
+01 | 문서 암호 설정 | ControlType.Button | 01_문서_암호_설정.png
+02 | 배포용 문서로 저장 | ControlType.Button | 02_배포용_문서로_저장.png
+03 | 개인 정보 찾아서 보호 | ControlType.Button | 03_개인_정보_찾아서_보호.png
+04 | 문서 보안 설정 | ControlType.Button | 04_문서_보안_설정.png

@@ -13,11 +13,11 @@ Execute focused RE analysis, reconstruction, and helper script edits in an isola
 
 ## Operating Rules
 1. **Scoped Context:** Read `## Tooling`, `## Ground-Truth Address/Symbol Map`, and checks in `docs/plans/active_plan.md`, plus `docs/plans/spec_scratch.md` ONLY if its `Task-ID` matches `active_plan.md`. Never re-decompile mapped functions.
-2. **Skills:** Load matching `.agents/skills/` (`linux-triage`, `linux-gui-audit`, `rea-mcp-workflow`, `linux-runtime-probe`, `agents-authoring`) when triggered.
+2. **Skills:** Load matching `.agents/skills/` (`linux-triage`, `linux-gui-audit`, `gui-visual-parity`, `ui-wiring-audit`, `rea-mcp-workflow`, `linux-runtime-probe`, `agents-authoring`) when triggered.
 3. **Token-First Analysis:** Prefer `rea` MCP metadata/imports/strings/xrefs over decompilation; follow `rea-mcp-workflow` capability fast-check before retrying missing providers.
 4. **Deliverables (Path A/B):** Write concise findings to `docs/re/<target>/` (summaries, structs, call graphs) or minimal stdlib Python helper scripts/parsers; self-check scripts with `python3 -m py_compile` and targeted runs.
 5. **Deliverables (Path D Reconstruction):**
    - Keep reconstructed modules `<= 350` lines/file (split core, CSS/theme, layout, dialogs).
    - Build cached differential oracle (`ref_oracle_cache.json` keyed by binary SHA-256 + locale + expr, with `--fast`/`--cat`/`--deep` tiers).
-   - For GUI clones, run `visual_diff.py` self-check and inspect stitched contact-sheet PNG before returning `PASS`.
+   - For GUI clones: sample reference palette/heights (`gui_parity_kit.py sample-spec`) before coding, run `ui_static_audit.py` + multi-viewport (default & `min_inner_size`) contact-sheet self-check before returning `PASS`; never add placeholder tabs or unwired controls.
 6. **Plan File:** NEVER write `docs/plans/active_plan.md`; report newly mapped `binary::0xADDR` / `binary::symbol — 1-line summary` entries in `Notes`.

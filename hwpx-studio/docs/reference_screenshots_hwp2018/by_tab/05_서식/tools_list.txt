@@ -1,0 +1,27 @@
+﻿TAB: 쪽 | Controls: 26
+01 | 스타일 추가하기 | ControlType.Button | 01_스타일_추가하기.png
+02 | 스타일마당 | ControlType.Button | 02_스타일마당.png
+03 | 글자 모양 | ControlType.Button | 03_글자_모양.png
+04 | 진하게 | ControlType.Button | 04_진하게.png
+05 | 기울임 | ControlType.Button | 05_기울임.png
+06 | 밑줄 | ControlType.MenuItem | 06_밑줄.png
+07 | 취소선 | ControlType.MenuItem | 07_취소선.png
+08 | 글자 테두리 | ControlType.MenuItem | 08_글자_테두리.png
+09 | 형광펜 | ControlType.MenuItem | 09_형광펜.png
+10 | 글자 색 | ControlType.MenuItem | 10_글자_색.png
+11 | 글자 자간 좁게 | ControlType.Button | 11_글자_자간_좁게.png
+12 | 글자 자간 넓게 | ControlType.Button | 12_글자_자간_넓게.png
+13 | 문단 모양 | ControlType.Button | 13_문단_모양.png
+14 | 문단 정렬 | ControlType.MenuItem | 14_문단_정렬.png
+15 | 왼쪽 여백 줄이기 | ControlType.Button | 15_왼쪽_여백_줄이기.png
+16 | 첫 줄 들여쓰기 | ControlType.Button | 16_첫_줄_들여쓰기.png
+17 | 왼쪽 여백 늘리기 | ControlType.Button | 17_왼쪽_여백_늘리기.png
+18 | 첫 줄 내어쓰기 | ControlType.Button | 18_첫_줄_내어쓰기.png
+19 | 문단 첫 글자 장식 | ControlType.Button | 19_문단_첫_글자_장식.png
+20 | 개요 | ControlType.MenuItem | 20_개요.png
+21 | 글머리표 | ControlType.MenuItem | 21_글머리표.png
+22 | 문단 번호 | ControlType.MenuItem | 22_문단_번호.png
+23 | 문단 번호 새 번호로 시작 | ControlType.Button | 23_문단_번호_새_번호로_시작.png
+24 | 그림 글머리표 | ControlType.MenuItem | 24_그림_글머리표.png
+25 | 한 수준 증가 | ControlType.Button | 25_한_수준_증가.png
+26 | 한 수준 감소 | ControlType.Button | 26_한_수준_감소.png

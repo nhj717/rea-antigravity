@@ -1,0 +1,21 @@
+﻿TAB: 보기 | Controls: 20
+01 | 쪽 윤곽 | ControlType.Button | 01_쪽_윤곽.png
+02 | 컬러 | ControlType.Button | 02_컬러.png
+03 | 회색조 | ControlType.Button | 03_회색조.png
+04 | 문단 부호 | ControlType.CheckBox | 04_문단_부호.png
+05 | 조판 부호 | ControlType.CheckBox | 05_조판_부호.png
+06 | 교정 부호 | ControlType.CheckBox | 06_교정_부호.png
+07 | 그림 | ControlType.CheckBox | 07_그림.png
+08 | 메모 | ControlType.CheckBox | 08_메모.png
+09 | 투명 선 | ControlType.CheckBox | 09_투명_선.png
+10 | 상황 선 | ControlType.CheckBox | 10_상황_선.png
+11 | 문서 탭 | ControlType.CheckBox | 11_문서_탭.png
+12 | 격자 | ControlType.MenuItem | 12_격자.png
+13 | 개체 이동 안내선 | ControlType.MenuItem | 13_개체_이동_안내선.png
+14 | 한자 발음 표시 | ControlType.MenuItem | 14_한자_발음_표시.png
+15 | 작업 창 | ControlType.MenuItem | 15_작업_창.png
+16 | 축소 | ControlType.Button | 16_축소.png
+17 | 확대 | ControlType.Button | 17_확대.png
+18 | 100% | ControlType.Button | 18_100%.png
+19 | 쪽 맞춤 | ControlType.Button | 19_쪽_맞춤.png
+20 | 폭 맞춤 | ControlType.Button | 20_폭_맞춤.png

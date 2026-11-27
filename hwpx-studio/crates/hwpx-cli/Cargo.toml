@@ -1,0 +1,9 @@
+[package]
+name = "hwpx-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "CLI for inspecting, creating, and converting .hwpx files"
+
+[dependencies]
+hwpx-core = { path = "../hwpx-core" }

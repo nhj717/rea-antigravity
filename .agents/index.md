@@ -9,7 +9,9 @@ Routing lives in [`rules/orchestrator-dispatch.md`](rules/orchestrator-dispatch.
 | Rule | [`orchestrator-dispatch`](rules/orchestrator-dispatch.md) | — | Root-only token-first routing (Path A/B/C/D, `coder` tiering `flash`/`inherit`, parallel tracks, Path D verifier gate, guarded git commit) |
 | Rule | [`token-management`](rules/token-management.md) | — | Shared: Address/Symbol Map, modular `<=350`-line cap, visual contact-sheet batching, raw binary/dump ban, `rea` MCP bounds, 3-point return, 3-strike |
 | Skill | [`linux-triage`](skills/linux-triage/SKILL.md) | — | Bounded ELF metadata, NEEDED libs, `GUI:`/`Desktop:`/`RE Tools:`, and anchor strings via `scripts/triage_binary.py` |
-| Skill | [`linux-gui-audit`](skills/linux-gui-audit/SKILL.md) | — | GUI asset/theme extraction (`scripts/extract_ui_assets.py`) + headless geometry/palette/MAE contact-sheet diff (`scripts/visual_diff.py`) |
+| Skill | [`linux-gui-audit`](skills/linux-gui-audit/SKILL.md) | — | Linux GUI asset/theme extraction (`scripts/extract_ui_assets.py`) + headless geometry/palette/MAE contact-sheet diff (`scripts/visual_diff.py`) |
+| Skill | [`gui-visual-parity`](skills/gui-visual-parity/SKILL.md) | — | Cross-platform GUI pixel/palette sampling (`scripts/gui_parity_kit.py sample-spec`) + multi-viewport Original/Default/Min-Size contact-sheet stitcher |
+| Skill | [`ui-wiring-audit`](skills/ui-wiring-audit/SKILL.md) | — | Deterministic static UI audit (`scripts/ui_static_audit.py`): TTF cmap tofu-glyph check, `<=350`-line caps, shortcut & UI-to-core wiring |
 | Skill | [`rea-mcp-workflow`](skills/rea-mcp-workflow/SKILL.md) | — | Token-efficient `rea` MCP query order with capability fast-check before selective decompile |
 | Skill | [`linux-runtime-probe`](skills/linux-runtime-probe/SKILL.md) | — | Bounded `timeout 5 strace`, `ldd`, `--help` dynamic scoping before static decompilation |
 | Skill | [`agents-authoring`](skills/agents-authoring/SKILL.md) | — | `.agents/` editing protocol + drift checklist |

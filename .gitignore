@@ -1,6 +1,9 @@
 # Reconstructed projects
 reconstructed/
 
+# Rust build artifacts
+target/
+
 # Python caches
 __pycache__/
 *.py[cod]

@@ -1,0 +1,19 @@
+﻿TAB: 입력 | Controls: 18
+01 | 그림 | ControlType.MenuItem | 01_그림.png
+02 | 표 | ControlType.MenuItem | 02_표.png
+03 | 차트 | ControlType.MenuItem | 03_차트.png
+04 | 글맵시 | ControlType.MenuItem | 04_글맵시.png
+05 | 수식 | ControlType.MenuItem | 05_수식.png
+06 | OLE 개체 | ControlType.Button | 06_OLE_개체.png
+07 | 양식 개체 | ControlType.MenuItem | 07_양식_개체.png
+08 | 누름틀 | ControlType.Button | 08_누름틀.png
+09 | 각주 | ControlType.Button | 09_각주.png
+10 | 미주 | ControlType.Button | 10_미주.png
+11 | 메모 | ControlType.Button | 11_메모.png
+12 | 교정 부호 | ControlType.MenuItem | 12_교정_부호.png
+13 | 책갈피 | ControlType.Button | 13_책갈피.png
+14 | 상호 참조 | ControlType.Button | 14_상호_참조.png
+15 | 하이퍼링크 | ControlType.Button | 15_하이퍼링크.png
+16 | 문자표 | ControlType.MenuItem | 16_문자표.png
+17 | 한자 입력 | ControlType.MenuItem | 17_한자_입력.png
+18 | 입력 도우미 | ControlType.MenuItem | 18_입력_도우미.png

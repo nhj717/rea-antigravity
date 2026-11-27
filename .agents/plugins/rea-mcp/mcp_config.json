@@ -1,16 +1,15 @@
 {
   "mcpServers": {
     "rea": {
-      "command": "/home/jitm/.local/node-v24/bin/npx",
+      "command": "C:\\Users\\nhj717\\.local\\node-v26.13.1-win-x64\\node.exe",
       "args": [
-        "-y",
-        "rea-agents@latest",
+        "C:\\Users\\nhj717\\.local\\node-v26.13.1-win-x64\\node_modules\\rea-agents\\scripts\\rea.mjs",
         "mcp"
       ],
       "env": {
-        "PATH": "/home/jitm/.local/jdk-25/bin:/home/jitm/.local/node-v24/bin:/usr/local/bin:/usr/bin:/bin",
-        "JAVA_HOME": "/home/jitm/.local/jdk-25",
-        "GHIDRA_INSTALL_DIR": "/home/jitm/.local/ghidra_12.2_PUBLIC"
+        "PATH": "C:\\Users\\nhj717\\.local\\jdk-25.0.5.1+2\\bin;C:\\Users\\nhj717\\.local\\node-v26.13.1-win-x64;C:\\Users\\nhj717\\.local\\rizin\\rizin-win-installer-vs2019_static-64\\bin;C:\\Users\\nhj717\\AppData\\Local\\Microsoft\\WinGet\\Packages\\BrechtSanders.WinLibs.POSIX.UCRT_Microsoft.Winget.Source_8wekyb3d8bbwe\\mingw64\\bin;C:\\Users\\nhj717\\.cargo\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\WINDOWS\\system32;C:\\WINDOWS",
+        "JAVA_HOME": "C:\\Users\\nhj717\\.local\\jdk-25.0.5.1+2",
+        "GHIDRA_INSTALL_DIR": "C:\\Users\\nhj717\\.local\\ghidra_12.2_PUBLIC"
       }
     }
   }
