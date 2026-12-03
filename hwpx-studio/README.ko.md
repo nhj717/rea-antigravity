@@ -135,7 +135,20 @@ cargo build --release
 
 > **한글 글꼴 기본 내장:** macOS에는 한글 글꼴(`AppleSDGothicNeo`, `AppleMyungjo`, `AppleGothic`)이 기본으로 포함되어 있어 추가 글꼴 설치 없이 바로 한글이 깔끔하게 보입니다.
 
-### 1단계: 터미널 열기 및 Apple 명령어 라인 도구 설치
+### 방법 A: 가장 빠른 방법 — 미리 빌드된 Universal `.dmg` 설치 파일 받기 (GitHub)
+
+Apple Silicon(M1–M4)과 Intel Mac 모두에서 동작하는 Universal `.dmg` 설치 파일은 GitHub Actions 워크플로(**`Build macOS DMG Installer`**, [`.github/workflows/macos-dmg.yml`](../.github/workflows/macos-dmg.yml))로 자동 빌드할 수 있습니다:
+
+1. 저장소의 **Releases** 페이지에서 `yachae-hangul-<버전>-macos-universal.dmg` 파일을 내려받습니다(또는 **Actions → Build macOS DMG Installer → Run workflow** 실행 후 아티팩트를 내려받습니다).
+2. 내려받은 `.dmg` 파일을 더블클릭해 엽니다.
+3. 창 안에 보이는 **`야채한글.app`** 아이콘을 **`Applications`** 폴더 아이콘 위로 끌어다 놓습니다.
+4. 디스크 이미지를 추출(Eject)한 뒤 **응용 프로그램**, **런치패드(Launchpad)**, 또는 **스포트라이트(Spotlight)**에서 실행합니다.
+
+> **macOS Gatekeeper 안내 (처음 실행 시):** 처음 열 때 "확인되지 않은 개발자가 배포했기 때문에 열 수 없습니다"라는 보안 안내가 뜬다면, `야채한글.app`을 **마우스 오른쪽 버튼 클릭**(또는 **Control 키를 누른 채 클릭**) → **열기** → 확인 창에서 다시 **열기**를 클릭하세요. (최신 macOS에서는 **시스템 설정 → 개인정보 보호 및 보안** 하단의 **확인 없이 열기** 버튼을 눌러도 됩니다.)
+
+### 방법 B: Mac에서 직접 `.dmg` 또는 `.app` 빌드하기
+
+#### 1단계: 터미널 열기 및 Apple 명령어 라인 도구 설치
 
 1. **`Cmd + Space`**를 눌러 스포트라이트(Spotlight) 검색을 엽니다.
 2. **`Terminal`**을 입력하고 **Return**을 눌러 터미널을 엽니다.
@@ -148,7 +161,7 @@ xcode-select --install
 4. 명령어 라인 개발자 도구를 설치할지 묻는 팝업이 뜨면 **설치(Install)**를 누르고 약관에 동의한 뒤 완료될 때까지 기다립니다.
    *(이미 설치되어 있다는 메시지가 나오면 바로 2단계로 넘어가세요.)*
 
-### 2단계: Rust 설치하기
+#### 2단계: Rust 설치하기
 
 **터미널**에 아래 명령어를 붙여 넣고 **Return**을 누릅니다:
 
@@ -165,34 +178,31 @@ source "$HOME/.cargo/env"
 
 *(또는 `Cmd + Q`로 터미널을 완전히 종료했다가 다시 열어도 됩니다.)*
 
-### 3단계: macOS 전용 앱 번들(`야채한글.app`) 만들기
+#### 3단계: macOS `.dmg` 설치 파일(또는 `.app` 번들) 만들기
 
-`hwpx-studio`에는 아이콘까지 포함된 정식 더블클릭용 macOS 앱(`.app`)을 자동으로 만들어 주는 스크립트([`scripts/build_macos_app.sh`](scripts/build_macos_app.sh))가 들어 있습니다.
+`hwpx-studio`에는 macOS 패키징 스크립트 두 개가 포함되어 있습니다:
+- [`scripts/build_macos_dmg.sh`](scripts/build_macos_dmg.sh) — Apple Silicon + Intel 통합(**Universal**) `야채한글.app`을 빌드하고 아이콘과 `Applications` 바로가기가 포함된 **`.dmg`** 설치 파일을 생성합니다.
+- [`scripts/build_macos_app.sh`](scripts/build_macos_app.sh) — `야채한글.app` 번들만 빌드합니다(`--universal` 옵션을 주면 통합 바이너리로 빌드됩니다).
 
 `hwpx-studio`의 상위 폴더에서 아래 명령어를 실행합니다(이미 `hwpx-studio` 폴더 안에 있다면 첫 줄 `cd hwpx-studio`는 건너뛰세요):
 
 ```bash
 cd hwpx-studio
-chmod +x scripts/build_macos_app.sh
-./scripts/build_macos_app.sh
+chmod +x scripts/build_macos_app.sh scripts/build_macos_dmg.sh
+./scripts/build_macos_dmg.sh
 ```
 
-첫 빌드는 약 1~3분 정도 걸립니다. 완료되면 `SUCCESS! Built macOS app bundle` 메시지가 나타납니다.
+Apple Silicon 및 Intel 릴리스 바이너리를 빌드하고 `target/release/yachae-hangul-0.1.0-macos-universal.dmg`를 생성하는 데 약 2~4분 걸립니다. (현재 사용 중인 Mac 아키텍처만 빠르게 빌드하려면 `./scripts/build_macos_dmg.sh --arch native`를 실행하세요.)
 
-### 4단계: 실행하기 및 응용 프로그램 폴더로 옮기기
+#### 4단계: `.dmg`로 설치하고 실행하기
 
-터미널에서 바로 실행하려면 아래 명령어를 입력합니다:
+생성된 `.dmg` 설치 파일을 엽니다:
 
 ```bash
-open "target/release/야채한글.app"
+open "target/release/yachae-hangul-0.1.0-macos-universal.dmg"
 ```
 
-다른 Mac 앱처럼 편하게 쓰려면 **응용 프로그램(Applications)** 폴더로 옮겨 두세요:
-1. 터미널에서 `open target/release`를 실행하면 파인더(Finder) 창이 열립니다.
-2. **`야채한글.app`**을 왼쪽 사이드바의 **응용 프로그램** 폴더로 끌어다 놓습니다.
-3. 이제부터는 **런치패드(Launchpad)**, **스포트라이트(Spotlight)**, 또는 **응용 프로그램** 폴더에서 언제든 실행할 수 있습니다.
-
-> **macOS Gatekeeper 안내 (처음 실행 시):** 처음 열 때 "확인되지 않은 개발자가 배포했기 때문에 열 수 없습니다"라는 보안 안내가 뜬다면, `야채한글.app`을 **마우스 오른쪽 버튼 클릭**(또는 **Control 키를 누른 채 클릭**) → **열기** → 확인 창에서 다시 **열기**를 클릭하세요. (최신 macOS에서는 **시스템 설정 → 개인정보 보호 및 보안** 하단의 **확인 없이 열기** 버튼을 눌러도 됩니다.)
+**`야채한글.app`**을 **`Applications`** 폴더 아이콘으로 끌어다 놓으면 설치가 끝납니다. (또는 `open "target/release/야채한글.app"`으로 바로 실행할 수도 있습니다.)
 
 ---
 

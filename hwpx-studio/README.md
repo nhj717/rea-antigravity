@@ -135,7 +135,20 @@ Or open `hwpx-studio\target\release` in **File Explorer** and double-click **`ya
 
 > **Korean Fonts Included:** macOS already ships with Korean fonts (`AppleSDGothicNeo`, `AppleMyungjo`, and `AppleGothic`), so Korean text renders cleanly out of the box.
 
-### Step 1: Open Terminal & Install Apple Command Line Tools
+### Option A: Fastest — Download Prebuilt Universal `.dmg` Installer (GitHub)
+
+A Universal `.dmg` installer (works on both Apple Silicon M1–M4 and Intel Macs) can be built automatically on GitHub via the **`Build macOS DMG Installer`** workflow ([`.github/workflows/macos-dmg.yml`](../.github/workflows/macos-dmg.yml)):
+
+1. Download `yachae-hangul-<version>-macos-universal.dmg` from the repository's **Releases** page (or run **Actions → Build macOS DMG Installer → Run workflow** and download the artifact).
+2. Double-click the `.dmg` file to open it.
+3. Drag **`야채한글.app`** onto the **`Applications`** folder icon inside the window.
+4. Eject the disk image and open **야채한글** from **Applications**, **Launchpad**, or **Spotlight**.
+
+> **macOS Gatekeeper Note (First Launch):** If macOS displays a security popup saying the app cannot be opened because it is from an unidentified developer, **Right-click** (or **Control-click**) `야채한글.app` → click **Open** → click **Open** again in the confirmation dialog. (On newer macOS versions, you can also click **Open Anyway** under **System Settings → Privacy & Security**.)
+
+### Option B: Build the `.dmg` or `.app` Locally on a Mac
+
+#### Step 1: Open Terminal & Install Apple Command Line Tools
 
 1. Press **`Cmd + Space`** to open Spotlight Search.
 2. Type **`Terminal`** and press **Return**.
@@ -148,7 +161,7 @@ xcode-select --install
 4. A popup window will appear asking to install command line developer tools. Click **Install**, agree to the license, and wait for it to finish.
    *(If Terminal says they are already installed, you can move straight to Step 2.)*
 
-### Step 2: Install Rust
+#### Step 2: Install Rust
 
 In **Terminal**, paste this command and press **Return**:
 
@@ -165,34 +178,31 @@ source "$HOME/.cargo/env"
 
 *(Or simply quit Terminal with `Cmd + Q` and open it again.)*
 
-### Step 3: Build the Native macOS App (`야채한글.app`)
+#### Step 3: Build the Native macOS `.dmg` Installer (or `.app` Bundle)
 
-`hwpx-studio` includes a helper script ([`scripts/build_macos_app.sh`](scripts/build_macos_app.sh)) that compiles the app and wraps it into a real, double-clickable macOS `.app` bundle with an icon.
+`hwpx-studio` includes two macOS packaging scripts:
+- [`scripts/build_macos_dmg.sh`](scripts/build_macos_dmg.sh) — Builds a **Universal** (Apple Silicon + Intel) `야채한글.app` and packages it into a drag-to-Applications **`.dmg`** installer with the app icon.
+- [`scripts/build_macos_app.sh`](scripts/build_macos_app.sh) — Builds just the **`야채한글.app`** bundle (pass `--universal` for a Universal binary, or omit it for a faster host-only build).
 
 Navigate to the folder containing `hwpx-studio` (or if you are already inside `hwpx-studio`, skip the first `cd` line) and run:
 
 ```bash
 cd hwpx-studio
-chmod +x scripts/build_macos_app.sh
-./scripts/build_macos_app.sh
+chmod +x scripts/build_macos_app.sh scripts/build_macos_dmg.sh
+./scripts/build_macos_dmg.sh
 ```
 
-Wait 1–3 minutes while the first release build completes. When done, it will print `SUCCESS! Built macOS app bundle`.
+Wait 2–4 minutes while both Apple Silicon and Intel release binaries compile and package into `target/release/yachae-hangul-0.1.0-macos-universal.dmg`. (For a faster build targeting only your current Mac, run `./scripts/build_macos_dmg.sh --arch native`.)
 
-### Step 4: Launch & Move to Applications
+#### Step 4: Install from the `.dmg`
 
-Launch directly from Terminal:
+Open the generated installer:
 
 ```bash
-open "target/release/야채한글.app"
+open "target/release/yachae-hangul-0.1.0-macos-universal.dmg"
 ```
 
-To install it permanently like any other Mac app:
-1. Run `open target/release` in Terminal (this opens the folder in **Finder**).
-2. Drag **`야채한글.app`** into your **Applications** folder.
-3. From now on, open 야채한글 from **Launchpad**, **Spotlight**, or **Applications**.
-
-> **macOS Gatekeeper Note (First Launch):** If macOS displays a security popup saying the app cannot be opened because it is from an unidentified developer, **Right-click** (or **Control-click**) `야채한글.app` → click **Open** → click **Open** again in the confirmation dialog. (On newer macOS versions, you can also click **Open Anyway** under **System Settings → Privacy & Security**.)
+Drag **`야채한글.app`** onto the **`Applications`** icon, then launch **야채한글** from **Launchpad**, **Spotlight**, or **Applications**. (Or launch the built bundle directly with `open "target/release/야채한글.app"`.)
 
 ---
 

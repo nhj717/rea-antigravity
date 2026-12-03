@@ -1,0 +1,99 @@
+name: Build macOS DMG Installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Target macOS architecture"
+        type: choice
+        default: universal
+        options:
+          - universal
+          - arm64
+          - x86_64
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-macos-dmg:
+    runs-on: macos-latest
+    env:
+      ARCH: ${{ inputs.arch || 'universal' }}
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain & Apple targets
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "hwpx-studio -> target"
+
+      - name: Build Universal macOS .dmg installer
+        run: |
+          chmod +x hwpx-studio/scripts/build_macos_app.sh hwpx-studio/scripts/build_macos_dmg.sh
+          if [[ "${GITHUB_REF_TYPE}" == "tag" && "${GITHUB_REF_NAME}" == v* ]]; then
+            export APP_VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          ./hwpx-studio/scripts/build_macos_dmg.sh \
+            --arch "${ARCH}" \
+            --output-dir "${GITHUB_WORKSPACE}/dist"
+
+      - name: Verify built .dmg bundle and binary
+        run: |
+          set -euo pipefail
+          DMG_FILE="$(ls "${GITHUB_WORKSPACE}"/dist/*.dmg | head -n 1)"
+          MOUNT_ROOT="$(mktemp -d /tmp/verify-dmg.XXXXXX)"
+          MOUNT_DIR=""
+          cleanup() {
+            if [ -n "$MOUNT_DIR" ] && [ -d "$MOUNT_DIR" ]; then
+              hdiutil detach "$MOUNT_DIR" -quiet || hdiutil detach "$MOUNT_DIR" -force -quiet || true
+            fi
+            rm -rf "$MOUNT_ROOT"
+          }
+          trap cleanup EXIT
+
+          ATTACH_OUT="$(hdiutil attach -nobrowse -readonly -noverify -mountroot "$MOUNT_ROOT" "$DMG_FILE")"
+          MOUNT_DIR="$(echo "$ATTACH_OUT" | awk -F'\t' -v mr="$MOUNT_ROOT" 'index($NF, mr) == 1 {print $NF; exit}')"
+
+          test -d "$MOUNT_DIR/야채한글.app"
+          test -L "$MOUNT_DIR/Applications"
+          test "$(readlink "$MOUNT_DIR/Applications")" = "/Applications"
+          test -f "$MOUNT_DIR/야채한글.app/Contents/Resources/AppIcon.icns"
+
+          codesign --verify --deep --strict "$MOUNT_DIR/야채한글.app"
+
+          ARCHS="$(lipo -archs "$MOUNT_DIR/야채한글.app/Contents/MacOS/yachae-hangul")"
+          echo "Verified Mach-O architectures: ${ARCHS}"
+          if [ "${ARCH}" = "universal" ]; then
+            echo "$ARCHS" | grep -q "arm64"
+            echo "$ARCHS" | grep -q "x86_64"
+          fi
+
+      - name: Upload .dmg artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yachae-hangul-macos-${{ inputs.arch || 'universal' }}-dmg
+          path: |
+            dist/*.dmg
+            dist/*.sha256
+          retention-days: 30
+
+      - name: Publish GitHub Release on version tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/*.sha256
+          generate_release_notes: true
