@@ -208,31 +208,43 @@ EOF
 build_dmg_with_hdiutil() {
     local stage_dir="$WORK_DIR/stage-hdiutil"
     local rw_dmg="$WORK_DIR/temp-rw.dmg"
-    local mount_root="$WORK_DIR/mnt"
+    local mount_point="$WORK_DIR/mnt"
 
-    rm -rf "$stage_dir" "$mount_root" "$rw_dmg" "$DMG_PATH"
-    mkdir -p "$stage_dir" "$mount_root"
+    rm -rf "$stage_dir" "$mount_point" "$rw_dmg" "$DMG_PATH"
+    mkdir -p "$stage_dir"
 
     echo "==> Staging ${APP_NAME}.app and Applications shortcut..."
     ditto "$APP_BUNDLE" "$stage_dir/${APP_NAME}.app"
     ln -s /Applications "$stage_dir/Applications"
+    if [ -f "$APP_BUNDLE/Contents/Resources/AppIcon.icns" ]; then
+        cp "$APP_BUNDLE/Contents/Resources/AppIcon.icns" "$stage_dir/.VolumeIcon.icns"
+    fi
 
     echo "==> Creating temporary read-write disk image..."
-    hdiutil create \
-        -volname "$VOLUME_NAME" \
-        -srcfolder "$stage_dir" \
-        -ov \
-        -format UDRW \
-        -fs HFS+ \
-        "$rw_dmg" >/dev/null
+    local created=0 attempt
+    for attempt in 1 2 3; do
+        if hdiutil create -volname "$VOLUME_NAME" -srcfolder "$stage_dir" -ov -format UDRW -fs HFS+ "$rw_dmg" >/dev/null 2>&1 \
+            || hdiutil create -volname "$VOLUME_NAME" -srcfolder "$stage_dir" -ov -format UDRW "$rw_dmg" >/dev/null; then
+            created=1
+            break
+        fi
+        echo "Warning: hdiutil create attempt ${attempt} failed; retrying in 2s..." >&2
+        rm -f "$rw_dmg"
+        sleep 2
+    done
+    if [ "$created" -ne 1 ]; then
+        echo "Error: Failed to create temporary read-write DMG." >&2
+        exit 1
+    fi
 
-    local attach_out
     if [ "$SKIP_FINDER_UI" -eq 1 ]; then
-        attach_out="$(hdiutil attach -readwrite -noverify -noautoopen -mountroot "$mount_root" "$rw_dmg")"
-        MOUNT_DIR="$(echo "$attach_out" | awk -F'\t' -v mr="$mount_root" 'index($NF, mr) == 1 {print $NF; exit}')"
+        mkdir -p "$mount_point"
+        hdiutil attach -readwrite -noverify -noautoopen -nobrowse -mountpoint "$mount_point" "$rw_dmg" >/dev/null
+        MOUNT_DIR="$mount_point"
     else
+        local attach_out
         attach_out="$(hdiutil attach -readwrite -noverify -noautoopen "$rw_dmg")"
-        MOUNT_DIR="$(echo "$attach_out" | awk -F'\t' '/\/Volumes\// {print $NF; exit}')"
+        MOUNT_DIR="$(echo "$attach_out" | awk -F'\t' 'NF >= 3 && $3 ~ /^\/Volumes\// {print $3; exit}')"
     fi
 
     if [ -z "$MOUNT_DIR" ] || [ ! -d "$MOUNT_DIR" ]; then
@@ -240,20 +252,26 @@ build_dmg_with_hdiutil() {
         exit 1
     fi
 
-    if [ -f "$APP_BUNDLE/Contents/Resources/AppIcon.icns" ]; then
-        echo "==> Applying custom volume icon..."
-        cp "$APP_BUNDLE/Contents/Resources/AppIcon.icns" "$MOUNT_DIR/.VolumeIcon.icns"
-        if command -v SetFile >/dev/null 2>&1; then
-            SetFile -c icnC "$MOUNT_DIR/.VolumeIcon.icns" 2>/dev/null || true
-            SetFile -a C "$MOUNT_DIR" 2>/dev/null || true
-        fi
+    if [ -f "$MOUNT_DIR/.VolumeIcon.icns" ] && command -v SetFile >/dev/null 2>&1; then
+        echo "==> Applying custom volume icon attribute..."
+        SetFile -c icnC "$MOUNT_DIR/.VolumeIcon.icns" 2>/dev/null || true
+        SetFile -a C "$MOUNT_DIR" 2>/dev/null || true
     fi
 
     apply_finder_layout_best_effort "$(basename "$MOUNT_DIR")"
 
     sync
-    sleep 1
-    hdiutil detach "$MOUNT_DIR" -quiet || hdiutil detach "$MOUNT_DIR" -force -quiet
+    local detached=0
+    for _ in 1 2 3 4 5; do
+        if hdiutil detach "$MOUNT_DIR" -quiet 2>/dev/null; then
+            detached=1
+            break
+        fi
+        sleep 1
+    done
+    if [ "$detached" -ne 1 ]; then
+        hdiutil detach "$MOUNT_DIR" -force -quiet
+    fi
     MOUNT_DIR=""
 
     echo "==> Compressing final read-only DMG..."
@@ -291,7 +309,10 @@ main() {
     parse_args "$@"
     require_macos
     mkdir -p "$OUTPUT_DIR"
-    WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/yachae-dmg.XXXXXX")"
+    local tmp_base="${TMPDIR:-/tmp}"
+    tmp_base="${tmp_base%/}"
+    WORK_DIR="$(mktemp -d "${tmp_base}/yachae-dmg.XXXXXX")"
+    WORK_DIR="$(cd "$WORK_DIR" && pwd -P)"
 
     if [ -n "$DMG_NAME" ]; then
         DMG_PATH="$OUTPUT_DIR/$DMG_NAME"

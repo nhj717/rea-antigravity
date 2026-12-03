@@ -53,18 +53,19 @@ jobs:
         run: |
           set -euo pipefail
           DMG_FILE="$(ls "${GITHUB_WORKSPACE}"/dist/*.dmg | head -n 1)"
-          MOUNT_ROOT="$(mktemp -d /tmp/verify-dmg.XXXXXX)"
-          MOUNT_DIR=""
+          MOUNT_DIR="$(mktemp -d /tmp/verify-dmg.XXXXXX)"
+          MOUNT_DIR="$(cd "$MOUNT_DIR" && pwd -P)"
+          ATTACHED=0
           cleanup() {
-            if [ -n "$MOUNT_DIR" ] && [ -d "$MOUNT_DIR" ]; then
-              hdiutil detach "$MOUNT_DIR" -quiet || hdiutil detach "$MOUNT_DIR" -force -quiet || true
+            if [ "$ATTACHED" -eq 1 ]; then
+              hdiutil detach "$MOUNT_DIR" -quiet 2>/dev/null || hdiutil detach "$MOUNT_DIR" -force -quiet 2>/dev/null || true
             fi
-            rm -rf "$MOUNT_ROOT"
+            rm -rf "$MOUNT_DIR"
           }
           trap cleanup EXIT
 
-          ATTACH_OUT="$(hdiutil attach -nobrowse -readonly -noverify -mountroot "$MOUNT_ROOT" "$DMG_FILE")"
-          MOUNT_DIR="$(echo "$ATTACH_OUT" | awk -F'\t' -v mr="$MOUNT_ROOT" 'index($NF, mr) == 1 {print $NF; exit}')"
+          hdiutil attach -nobrowse -readonly -noverify -mountpoint "$MOUNT_DIR" "$DMG_FILE" >/dev/null
+          ATTACHED=1
 
           test -d "$MOUNT_DIR/야채한글.app"
           test -L "$MOUNT_DIR/Applications"
